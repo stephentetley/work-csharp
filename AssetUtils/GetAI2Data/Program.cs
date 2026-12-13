@@ -6,18 +6,12 @@
 //
 
 using System.CommandLine;
-using System.Text.Json;
-using System.Text.Json.Serialization;
+
+using AssetUtils.GetAI2Data.Base;
 
 
 namespace AssetUtils.GetAI2Data
 {
-
-    public class EquiId
-    {
-        [JsonPropertyName("ai2_pli_number")]
-        public required string AI2PliNumber{ get; set; }
-    }
 
     class Program
     {
@@ -37,11 +31,12 @@ namespace AssetUtils.GetAI2Data
                 if (parseResult.GetValue<string>("--equi_ids_json") is string equiIdsJson)
                 {
                     
-                    string jsonContent = File.ReadAllText(equiIdsJson);
-                    EquiId[] equiIds = JsonSerializer.Deserialize<EquiId[]>(jsonContent)!;
+                    var equiIds = EquiIds.GetEquiIds(equiIdsJson);
+                    // string jsonContent = File.ReadAllText(equiIdsJson);
+                    // EquiId[] equiIds = JsonSerializer.Deserialize<EquiId[]>(jsonContent)!;
                     foreach (var item in equiIds)
                     {
-                        Console.WriteLine($"{item.AI2PliNumber}");
+                        Console.WriteLine($"{item}");
                     }
                     return 0;
                 }   
