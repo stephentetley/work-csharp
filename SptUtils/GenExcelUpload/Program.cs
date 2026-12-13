@@ -17,7 +17,7 @@ using System.CommandLine;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Data.Sqlite;
 
-using SptUtils.GenExcelUpload.Base;
+using SptUtils.GenExcelUpload.Base; 
 
 namespace SptUtils.GenExcelUpload
 {
@@ -41,6 +41,11 @@ namespace SptUtils.GenExcelUpload
                     Description = "The SQLite database file",
                     Required = true
                 },
+                new Option<string>("--upload_type")
+                {
+                    Description = "The upload type to be created (FlocCreate|FlocChange|EquiCreate|EquiChange)",
+                    Required = true
+                },                
                 new Option<string>("--output_folder")
                 {
                     Description = "Output foldere for *.xlsx files",
@@ -48,7 +53,7 @@ namespace SptUtils.GenExcelUpload
                 },
                 new Option<string>("--output_basename")
                 {
-                    Description = "Base file name for output - the name will be suffixed with the upload format and batch number",
+                    Description = "Base file name for output - the name will be suffixed with the upload format",
                     Required = false
                 },
             };
@@ -56,7 +61,8 @@ namespace SptUtils.GenExcelUpload
             {
 
                 if (appSettings != null 
-                        && parseResult.GetValue<string>("--database_file") is string databaseFile 
+                        && parseResult.GetValue<string>("--database_file") is string databaseFile
+                        && parseResult.GetValue<string>("--upload_type") is string uploadType 
                         && parseResult.GetValue<string>("--output_folder") is string outputFolder)
                 {
                     Console.WriteLine($"GenExcelUpload:");
@@ -68,10 +74,24 @@ namespace SptUtils.GenExcelUpload
 
                     string? nameRoot = parseResult.GetValue<string>("--output_basename");
                     
-                    FlocCreate.WriteFlocCreateUpload(connection, appSettings, outputFolder, nameRoot);
-                    FlocChange.WriteFlocChangeUpload(connection, appSettings, outputFolder, nameRoot);
-                    EquiCreate.WriteEquiCreateUpload(connection, appSettings, outputFolder, nameRoot);
-                    EquiChange.WriteEquiChangeUpload(connection, appSettings, outputFolder, nameRoot);
+                    switch (uploadType)
+                    {
+                        case "FlocCreate":
+                            FlocCreate.WriteFlocCreateUpload(connection, appSettings, outputFolder, nameRoot);
+                            break;
+                        case "FlocChange":
+                            FlocChange.WriteFlocChangeUpload(connection, appSettings, outputFolder, nameRoot);
+                            break;
+                        case "EquiCreate":
+                            EquiCreate.WriteEquiCreateUpload(connection, appSettings, outputFolder, nameRoot);
+                            break;
+                        case "EquiChange":
+                            EquiChange.WriteEquiChangeUpload(connection, appSettings, outputFolder, nameRoot);
+                            break;
+                        default:
+                            Console.WriteLine($"Unrecognized upload-type option: {uploadType}");
+                            return 1;
+                    }
                     return 0;
                 }
                 else
