@@ -1,61 +1,44 @@
+//
 // Copyright 2026 Stephen Tetley
-
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-
-// http://www.apache.org/licenses/LICENSE-2.0
-
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
+// 
+// Use of this source code is governed by the Apache 2.0 license
+// that can be found in the LICENSE file.
+//
 
 
 using ClosedXML.Excel;
 using Microsoft.Data.Sqlite;
 
-namespace SptUtils.GenExcelUpload.Base
+namespace AssetUtils.GenExcelUpload.Base
 {
-    public static class FlocChange
+    public static class FlocCreate
     {
-        public static void WriteFlocChangeUpload(SqliteConnection conn, AppSettings appSettings, string outputFolder, string? nameRoot)
+        public static void WriteFlocCreateUpload(SqliteConnection conn, AppSettings appSettings, string outputFolder, string? nameRoot)
         {
             string MakeOutputName(){
                 if (nameRoot is string root)
                 {
-                    var name1 = $"{root}_FLOC_CHANGE.xlsx";
+                    var name1 = $"{root}_FLOC_CREATE.xlsx";
                     return Path.Combine(outputFolder, name1);
                 }
                 else
                 {
-                    var name1 =  $"FLOC_CHANGE.xlsx";
+                    var name1 =  $"FLOC_CREATE.xlsx";
                     return Path.Combine(outputFolder, name1);
                 }
             };
             using var cmd = conn.CreateCommand();
-            var query = 
-                """
-                with cte as (
-                    select max(functional_location) as max_floc from floc_change_functional_location
-                    union
-                    select max(functional_location) as max_floc from floc_change_classification
-                )
-                select max(max_floc) from cte;
-                """;
-            cmd.CommandText = query;
+            cmd.CommandText = "SELECT max(functional_location) FROM floc_create_functional_location;";
             if (cmd.ExecuteScalar() is string maxFloc)
             {
-                var uploadTemplatePath = appSettings.FlocChangeTemplatePath;
+                var uploadTemplatePath = appSettings.FlocCreateTemplatePath;
 
                 var dest = MakeOutputName();
                 GenExcelUpload1(conn, uploadTemplatePath, dest);
             }
             else
             {
-                Console.WriteLine($"FlocChange - empty");
+                Console.WriteLine($"FlocCreate - empty");
             }
         }
         private static void GenExcelUpload1(SqliteConnection conn, string uploadTemplatePath, string dest)
@@ -73,7 +56,7 @@ namespace SptUtils.GenExcelUpload.Base
                     t.change_request_description,
                     t.priority,
                     t.due_date
-                FROM floc_change_change_request_header t;
+                FROM floc_create_change_request_header t;
                 """;
             var ws = wb.Worksheets.Worksheet("Change Request Header");
             ws.Unprotect();
@@ -94,7 +77,7 @@ namespace SptUtils.GenExcelUpload.Base
                 $"""
                 SELECT 
                     t.notes
-                FROM floc_change_change_request_notes t;
+                FROM floc_create_change_request_notes t;
                 """;
             ws = wb.Worksheets.Worksheet("Change Request Header");
             ws.Unprotect();
@@ -112,12 +95,14 @@ namespace SptUtils.GenExcelUpload.Base
                 SELECT 
                     t.functional_location,
                     t.floc_description,
+                    t.category,
+                    t.str_indicator,
                     t.inactive,
                     t.object_type,
                     t.authoriz_group,
                     t.gross_weight,
                     t.unit_of_weight,
-                    inventory_no,
+                    t.inventory_no,
                     t.size_dimens,
                     t.start_up_date,
                     t.acquisition_value,
@@ -151,6 +136,7 @@ namespace SptUtils.GenExcelUpload.Base
                     t.catalog_profile,
                     t.sup_funct_loc,
                     t.position,
+                    t.ref_location,
                     t.installation_allowed,
                     t.single_inst,
                     t.construction_type,
@@ -173,7 +159,7 @@ namespace SptUtils.GenExcelUpload.Base
                     t.division,
                     t.sales_office,
                     t.sales_group
-                FROM floc_change_functional_location t
+                FROM floc_create_functional_location t
                 ORDER BY t.functional_location;
                 """;
             ws = wb.Worksheets.Worksheet("FLOC-Functional Location");
@@ -246,6 +232,109 @@ namespace SptUtils.GenExcelUpload.Base
                 if (!reader3.IsDBNull(60)) ws.Cell(row, "BI").Value = reader3.GetString(60);   // Pass on warranty(V)
                 if (!reader3.IsDBNull(61)) ws.Cell(row, "BJ").Value = reader3.GetString(61);   // Sales Org
                 if (!reader3.IsDBNull(62)) ws.Cell(row, "BK").Value = reader3.GetString(62);   // Distr. Channel
+                if (!reader3.IsDBNull(63)) ws.Cell(row, "BL").Value = reader3.GetString(63);   // Division
+                if (!reader3.IsDBNull(64)) ws.Cell(row, "BM").Value = reader3.GetString(64);   // Sales Office
+                if (!reader3.IsDBNull(65)) ws.Cell(row, "BN").Value = reader3.GetString(65);   // Sales Group
+                row++;
+            };
+            
+            // 'FLOC - Address Maintenance' tab
+            query = 
+                $"""
+                SELECT 
+                    t.functional_location,
+                    t.title,
+                    t.name1,
+                    t.name2,
+                    t.name3,
+                    t.name4,
+                    t.search_term1,
+                    t.search_term2,
+                    t.c_o_name,
+                    t.building,
+                    t.floor,
+                    t.room,
+                    t.house_no,
+                    t.street,
+                    t.supplement,
+                    t.street2,
+                    t.street3,
+                    t.street4,
+                    t.street5,
+                    t.district,
+                    t.postal_code,
+                    t.city,
+                    t.other_city,
+                    t.country,
+                    t.region,
+                    t.time_zone,
+                    t.tax_jurisdiction,
+                    t.transportation_zone,
+                    t.stradr_undeliverable,
+                    t.structure_group,
+                    t.po_box,
+                    t.po_box_w_o_no,
+                    t.dlvry_serv_dlvry_no,
+                    t.number_of_delivery_service,
+                    t.pb_box_postal_code,
+                    t.po_box_other_city,
+                    t.po_box_lobby,
+                    t.po_box_other_country,
+                    t.po_box_undeliverable,
+                    t.po_box_other_region,
+                    t.company_postal_code,
+                    t.comments
+                FROM floc_create_address_maintenance t
+                """;
+            ws = wb.Worksheets.Worksheet("FLOC - Address Maintenance");
+            ws.Unprotect();
+            using var cmd4 = new SqliteCommand(query, conn);
+            var reader4 = cmd4.ExecuteReader();
+            row = 6;
+            while (reader4.Read())
+            {
+                if (!reader4.IsDBNull(0)) ws.Cell(row, "A").Value = reader4.GetString(0);   // Functional Location
+                if (!reader4.IsDBNull(1)) ws.Cell(row, "B").Value = reader4.GetString(1);   // Title
+                if (!reader4.IsDBNull(2)) ws.Cell(row, "C").Value = reader4.GetString(2);   // Name1
+                if (!reader4.IsDBNull(3)) ws.Cell(row, "D").Value = reader4.GetString(3);   // Name2
+                if (!reader4.IsDBNull(4)) ws.Cell(row, "E").Value = reader4.GetString(4);   // Name3
+                if (!reader4.IsDBNull(5)) ws.Cell(row, "F").Value = reader4.GetString(5);   // Name4
+                if (!reader4.IsDBNull(6)) ws.Cell(row, "G").Value = reader4.GetString(6);   // Search Term1
+                if (!reader4.IsDBNull(7)) ws.Cell(row, "H").Value = reader4.GetString(7);   // Search Term 2
+                if (!reader4.IsDBNull(8)) ws.Cell(row, "I").Value = reader4.GetString(8);   // C/O Name
+                if (!reader4.IsDBNull(9)) ws.Cell(row, "J").Value = reader4.GetString(9);   // Building
+                if (!reader4.IsDBNull(10)) ws.Cell(row, "K").Value = reader4.GetString(10);   // Floor
+                if (!reader4.IsDBNull(11)) ws.Cell(row, "L").Value = reader4.GetString(11);   // Room
+                if (!reader4.IsDBNull(12)) ws.Cell(row, "M").Value = reader4.GetString(12);   // House No.
+                if (!reader4.IsDBNull(13)) ws.Cell(row, "N").Value = reader4.GetString(13);   // Street
+                if (!reader4.IsDBNull(14)) ws.Cell(row, "O").Value = reader4.GetString(14);   // Supplement
+                if (!reader4.IsDBNull(15)) ws.Cell(row, "P").Value = reader4.GetString(15);   // Street2
+                if (!reader4.IsDBNull(16)) ws.Cell(row, "Q").Value = reader4.GetString(16);   // Street3
+                if (!reader4.IsDBNull(17)) ws.Cell(row, "R").Value = reader4.GetString(17);   // Street4
+                if (!reader4.IsDBNull(18)) ws.Cell(row, "S").Value = reader4.GetString(18);   // Street5
+                if (!reader4.IsDBNull(19)) ws.Cell(row, "T").Value = reader4.GetString(19);   // District
+                if (!reader4.IsDBNull(20)) ws.Cell(row, "U").Value = reader4.GetString(20);   // Postal Code
+                if (!reader4.IsDBNull(21)) ws.Cell(row, "V").Value = reader4.GetString(21);   // City
+                if (!reader4.IsDBNull(22)) ws.Cell(row, "W").Value = reader4.GetString(22);   // Other City
+                if (!reader4.IsDBNull(23)) ws.Cell(row, "X").Value = reader4.GetString(23);   // Country
+                if (!reader4.IsDBNull(24)) ws.Cell(row, "Y").Value = reader4.GetString(24);   // Region
+                if (!reader4.IsDBNull(25)) ws.Cell(row, "Z").Value = reader4.GetString(25);   // Time Zone
+                if (!reader4.IsDBNull(26)) ws.Cell(row, "AA").Value = reader4.GetString(26);   // Tax Jurisdiction
+                if (!reader4.IsDBNull(27)) ws.Cell(row, "AB").Value = reader4.GetString(27);   // Transportation Zone
+                if (!reader4.IsDBNull(28)) ws.Cell(row, "AC").Value = reader4.GetString(28);   // StrAdr Undeliverable
+                if (!reader4.IsDBNull(29)) ws.Cell(row, "AD").Value = reader4.GetString(29);   // Structure Group
+                if (!reader4.IsDBNull(30)) ws.Cell(row, "AE").Value = reader4.GetString(30);   // PO Box
+                if (!reader4.IsDBNull(31)) ws.Cell(row, "AF").Value = reader4.GetString(31);   // PO Box w/o No.
+                if (!reader4.IsDBNull(32)) ws.Cell(row, "AG").Value = reader4.GetString(32);   // Dlvry Serv/Dlvry No
+                if (!reader4.IsDBNull(33)) ws.Cell(row, "AH").Value = reader4.GetString(33);   // Number of Delivery Service
+                if (!reader4.IsDBNull(34)) ws.Cell(row, "AI").Value = reader4.GetString(34);   // PB Box Postal Code
+                if (!reader4.IsDBNull(35)) ws.Cell(row, "AJ").Value = reader4.GetString(35);   // PO Box Other City
+                if (!reader4.IsDBNull(36)) ws.Cell(row, "AK").Value = reader4.GetString(36);   // PO Box Lobby
+                if (!reader4.IsDBNull(37)) ws.Cell(row, "AL").Value = reader4.GetString(37);   // PO Box Other Country
+                if (!reader4.IsDBNull(38)) ws.Cell(row, "AM").Value = reader4.GetString(38);   // PO Box Undeleverable
+                if (!reader4.IsDBNull(39)) ws.Cell(row, "AN").Value = reader4.GetString(39);   // PO Box Other Region
+                if (!reader4.IsDBNull(40)) ws.Cell(row, "AO").Value = reader4.GetString(40);   // Company Postal Code
+                if (!reader4.IsDBNull(41)) ws.Cell(row, "AP").Value = reader4.GetString(41);   // Comments
                 row++;
             };
 
@@ -256,22 +345,20 @@ namespace SptUtils.GenExcelUpload.Base
                     t.functional_location,
                     t.class,
                     t.characteristics,
-                    t.char_value,
-                    t.class_delete_ind
-                FROM floc_change_classification t
+                    t.char_value
+                FROM floc_create_classification t
                 """;
             ws = wb.Worksheets.Worksheet("FLOC-Classification");
             ws.Unprotect();
-            using var cmd4 = new SqliteCommand(query, conn);
-            var reader4 = cmd4.ExecuteReader();
+            using var cmd5 = new SqliteCommand(query, conn);
+            var reader5 = cmd5.ExecuteReader();
             row = 6;
-            while (reader4.Read())
+            while (reader5.Read())
             {
-                if (!reader4.IsDBNull(0)) ws.Cell(row, "A").Value = reader4.GetString(0);   // Functional Location
-                if (!reader4.IsDBNull(1)) ws.Cell(row, "B").Value = reader4.GetString(1);   // Class
-                if (!reader4.IsDBNull(2)) ws.Cell(row, "C").Value = reader4.GetString(2);   // Characteristics
-                if (!reader4.IsDBNull(3)) ws.Cell(row, "D").Value = reader4.GetString(3);   // Char Value
-                if (!reader4.IsDBNull(4)) ws.Cell(row, "E").Value = reader4.GetString(4);   // Class Delete Ind
+                if (!reader5.IsDBNull(0)) ws.Cell(row, "A").Value = reader5.GetString(0);   // Functional Location
+                if (!reader5.IsDBNull(1)) ws.Cell(row, "B").Value = reader5.GetString(1);   // Class
+                if (!reader5.IsDBNull(2)) ws.Cell(row, "C").Value = reader5.GetString(2);   // Characteristics
+                if (!reader5.IsDBNull(3)) ws.Cell(row, "D").Value = reader5.GetString(3);   // Char Value
                 row++;
             };
             wb.Save();
