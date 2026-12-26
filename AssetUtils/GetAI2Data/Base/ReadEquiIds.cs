@@ -17,8 +17,8 @@ namespace AssetUtils.GetAI2Data.Base
         public required string AI2PliNumber{ get; set; }
     }
 
-    public static class EquiIds {
-
+    public static class EquiIds 
+    {
         public static string[] GetEquiIds(string path)
         {
             string jsonContent = File.ReadAllText(path);
@@ -26,8 +26,7 @@ namespace AssetUtils.GetAI2Data.Base
             return equiIds.Select(o => o.AI2PliNumber).ToArray();
         }
     }
-                        
-                    
+
 
 
 }

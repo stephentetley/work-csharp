@@ -25,18 +25,30 @@ namespace AssetUtils.GetAI2Data
                     Description = "Json file containing equi_ids (ai2_pli_number)",
                     Required = true
                 },
+                new Option<string>("--mock_db_path")
+                {
+                    Description = "Path to AI2 mock SQLite db",
+                    Required = true
+                },
             };
             rootCommand.SetAction(parseResult =>
             {
-                if (parseResult.GetValue<string>("--equi_ids_json") is string equiIdsJson)
+                if (parseResult.GetValue<string>("--equi_ids_json") is string equiIdsJson
+                    && parseResult.GetValue<string>("--mock_db_path") is string path)
                 {
-                    
                     var equiIds = EquiIds.GetEquiIds(equiIdsJson);
                     // string jsonContent = File.ReadAllText(equiIdsJson);
                     // EquiId[] equiIds = JsonSerializer.Deserialize<EquiId[]>(jsonContent)!;
                     foreach (var item in equiIds)
                     {
                         Console.WriteLine($"{item}");
+                    }
+                    if (File.Exists(path))
+                    {
+                        AI2Connect.Connect(path);
+                    } else
+                    {
+                        Console.WriteLine($"Could not connect to `{path}`");
                     }
                     return 0;
                 }   
