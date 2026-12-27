@@ -6,7 +6,7 @@
 //
 
 using System.CommandLine;
-
+using System.Data.Common;
 using AssetUtils.GetAI2Data.Base;
 
 
@@ -31,21 +31,20 @@ namespace AssetUtils.GetAI2Data
                     Required = true
                 },
             };
-            rootCommand.SetAction(parseResult =>
+            rootCommand.SetAction(static parseResult =>
             {
                 if (parseResult.GetValue<string>("--equi_ids_json") is string equiIdsJson
                     && parseResult.GetValue<string>("--mock_db_path") is string path)
                 {
                     var equiIds = EquiIds.GetEquiIds(equiIdsJson);
-                    // string jsonContent = File.ReadAllText(equiIdsJson);
-                    // EquiId[] equiIds = JsonSerializer.Deserialize<EquiId[]>(jsonContent)!;
                     foreach (var item in equiIds)
                     {
                         Console.WriteLine($"{item}");
                     }
                     if (File.Exists(path))
                     {
-                        AI2Connect.Connect(path);
+                        using var db = new AI2Connect(path);
+                        db.Welcome();
                     } else
                     {
                         Console.WriteLine($"Could not connect to `{path}`");

@@ -10,19 +10,35 @@ using System.Data.Odbc;
 
 namespace AssetUtils.GetAI2Data.Base 
 {
-    public static class AI2Connect 
+    public class AI2Connect : IDisposable
     {
 
-        public static void Connect(string path)
-        {
-            // ../../data/ai2_mock_db.sqlite3;
-            string connstr = $"Driver={{SQLite3}};Database={path};";
-            using OdbcConnection conn = new OdbcConnection(connstr);
+        private readonly OdbcConnection conn;
+        private bool disposed;
 
+        public AI2Connect(string path)
+        {
+            string connstr = $"Driver={{SQLite3}};Database={path};";
+            conn = new OdbcConnection(connstr);
+            disposed = false;
             conn.Open();
+
+        }
+
+        public void Welcome()
+        {
             using var cmd = new OdbcCommand("select message from ai2_welcome;", conn);
             var message = cmd.ExecuteScalar();
             Console.WriteLine($"Resp.: {message}");
+        }
+
+        public void Dispose()
+        {
+            if (!disposed)
+            {
+                conn?.Dispose();
+                disposed = true;
+            }
         }
     }
 }
