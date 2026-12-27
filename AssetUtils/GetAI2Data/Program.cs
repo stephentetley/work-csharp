@@ -37,14 +37,12 @@ namespace AssetUtils.GetAI2Data
                     && parseResult.GetValue<string>("--mock_db_path") is string path)
                 {
                     var equiIds = EquiIds.GetEquiIds(equiIdsJson);
-                    foreach (var item in equiIds)
-                    {
-                        Console.WriteLine($"{item}");
-                    }
                     if (File.Exists(path))
                     {
                         using var db = new AI2Connect(path);
                         db.Welcome();
+                        db.SetupPLINums(equiIds);
+                        db.GetPLIs();
                     } else
                     {
                         Console.WriteLine($"Could not connect to `{path}`");
