@@ -17,7 +17,7 @@ namespace AssetUtils.GetAI2Data.Base
         public required string AI2PliNumber{ get; set; }
     }
 
-    public static class EquiIds 
+    public static class ReadEquiIds 
     {
         public static string[] GetEquiIds(string path)
         {

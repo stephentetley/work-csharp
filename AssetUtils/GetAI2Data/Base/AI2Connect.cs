@@ -67,14 +67,8 @@ namespace AssetUtils.GetAI2Data.Base
 
         }
 
-        public void Welcome()
-        {
-            using var cmd = new OdbcCommand("select 'Welcome from SQLite' as ans;", conn);
-            var message = cmd.ExecuteScalar();
-            Console.WriteLine($"Resp.: {message}");
-        }
 
-        public void SetupPLINums(string[] plinums)
+        public void CreatePLINumsTempTable(string[] plinums)
         {
             var tableDDL = "create temp table plinums (pli_number text);";
             using (OdbcCommand tableCmd = new OdbcCommand(tableDDL, conn))

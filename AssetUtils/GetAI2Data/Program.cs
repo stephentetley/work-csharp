@@ -29,25 +29,42 @@ namespace AssetUtils.GetAI2Data
                     Description = "Path to AI2 mock SQLite db",
                     Required = true
                 },
+                new Option<string>("--output_folder")
+                {
+                    Description = "Folder to write Json output to",
+                    Required = true
+                },
             };
             rootCommand.SetAction(static parseResult =>
             {
                 if (parseResult.GetValue<string>("--equi_ids_json") is string equiIdsJson
-                    && parseResult.GetValue<string>("--mock_db_path") is string path)
+                    && parseResult.GetValue<string>("--mock_db_path") is string dbPath
+                    && parseResult.GetValue<string>("--output_folder") is string outputFolder)
                 {
-                    var equiIds = EquiIds.GetEquiIds(equiIdsJson);
-                    if (File.Exists(path))
+                    var equiIds = ReadEquiIds.GetEquiIds(equiIdsJson);
+                    if (File.Exists(dbPath))
                     {
-                        using var db = new AI2Connect(path);
-                        db.Welcome();
-                        db.SetupPLINums(equiIds);
-                        var json1 = db.GetMasterdata();
-                        Console.WriteLine($"{json1}");
-                        var json2 = db.GetAttributes();
-                        Console.WriteLine($"{json2}");
-                    } else
+                        if (Directory.Exists(outputFolder))
+                        {
+                            using var db = new AI2Connect(dbPath);
+                            db.CreatePLINumsTempTable(equiIds);
+                            // masterdata
+                            string equiMasterdataPath = Path.Combine(outputFolder, "ai2_equi_masterdata.json");
+                            string jsonEquiMasterdata = db.GetMasterdata();
+                            File.WriteAllText(equiMasterdataPath, jsonEquiMasterdata);
+                            // attributes
+                            string equiAttributesPath = Path.Combine(outputFolder, "ai2_equi_attributes.json");
+                            var jsonEquiAttributes = db.GetAttributes();
+                            File.WriteAllText(equiAttributesPath, jsonEquiAttributes);
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Output folder`{outputFolder}` does not exist");
+                        }
+                    } 
+                    else
                     {
-                        Console.WriteLine($"Could not connect to `{path}`");
+                        Console.WriteLine($"Could not connect to `{dbPath}`");
                     }
                     return 0;
                 }   
