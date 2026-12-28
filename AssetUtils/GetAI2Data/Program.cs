@@ -9,7 +9,6 @@ using System.CommandLine;
 using System.Data.Common;
 using AssetUtils.GetAI2Data.Base;
 
-
 namespace AssetUtils.GetAI2Data
 {
 
@@ -42,7 +41,10 @@ namespace AssetUtils.GetAI2Data
                         using var db = new AI2Connect(path);
                         db.Welcome();
                         db.SetupPLINums(equiIds);
-                        db.GetPLIs();
+                        var json1 = db.GetMasterdata();
+                        Console.WriteLine($"{json1}");
+                        var json2 = db.GetAttributes();
+                        Console.WriteLine($"{json2}");
                     } else
                     {
                         Console.WriteLine($"Could not connect to `{path}`");
