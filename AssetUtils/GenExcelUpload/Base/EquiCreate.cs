@@ -11,6 +11,248 @@ using Microsoft.Data.Sqlite;
 namespace AssetUtils.GenExcelUpload.Base 
 {
 
+    public class EquiCreateMasterdata
+    {
+        [JsonPropertyName("equipment")]
+        public required string Equipment { get; set; }
+        
+        [JsonPropertyName("equip_category")]
+        public required string? EquipCategory { get; set; }
+        
+        [JsonPropertyName("description")]
+        public required string? Description { get; set; }
+        
+        [JsonPropertyName("valid_from")]
+        public required DateTime? ValidFrom { get; set; }
+        
+        [JsonPropertyName("inactive")]
+        public required bool? Inactive { get; set; }
+        
+        [JsonPropertyName("object_type")]
+        public required string? ObjectType { get; set; }
+        
+        [JsonPropertyName("authoriz_group")]
+        public required string? AuthorizGroup { get; set; }
+        
+        [JsonPropertyName("gross_weight")]
+        public required decimal? GrossWeight { get; set; }
+        
+        [JsonPropertyName("unit_of_weight")]
+        public required string? UnitOfWeight { get; set; }
+        
+        [JsonPropertyName("inventory_no")]
+        public required string? InventoryNo { get; set; }
+        
+        [JsonPropertyName("size_dimens")]
+        public required string? SizeDimens { get; set; }
+        
+        [JsonPropertyName("start_up_date")]
+        public required DateTime? StartUpDate { get; set; }
+
+        [JsonPropertyName("acquistn_value")]
+        public required decimal? AcquistnValue { get; set; }
+        
+        [JsonPropertyName("currency")]
+        public required string? Currency { get; set; }
+
+        [JsonPropertyName("acquistion_date")]
+        public required DateTime? AcquistionDate { get; set; }
+        
+        [JsonPropertyName("manufacturer")]
+        public required string? Manufacturer { get; set; }
+        
+        [JsonPropertyName("model_number")]
+        public required string? ModelNumber { get; set; }
+        
+        [JsonPropertyName("manuf_part_no")]
+        public required string? ManufPartNo { get; set; }
+        
+        [JsonPropertyName("manuf_serial_no")]
+        public required string? ManufSerialNo { get; set; }
+        
+        [JsonPropertyName("manuf_country")]
+        public required string? ManufCountry { get; set; }
+        
+        [JsonPropertyName("construct_year")]
+        public required int? ConstructYear { get; set; }
+        
+        [JsonPropertyName("construct_mth")]
+        public required int? ConstructMth { get; set; }
+        
+        [JsonPropertyName("maint_plant")]
+        public required string? MaintPlant { get; set; }
+        
+        [JsonPropertyName("plant_section")]
+        public required string? PlantSection { get; set; }
+        
+        [JsonPropertyName("location")]
+        public required string? Location { get; set; }
+        
+        [JsonPropertyName("room")]
+        public required string? Room { get; set; }
+        
+        [JsonPropertyName("abc_indic")]
+        public required string? ABCIndic { get; set; }
+        
+        [JsonPropertyName("work_center")]
+        public required string? WorkCenter { get; set; }
+        
+        [JsonPropertyName("sort_field")]
+        public required string? SortField { get; set; }
+        
+        [JsonPropertyName("business_area")]
+        public required string? BusinessArea { get; set; }
+        
+        [JsonPropertyName("asset")]
+        public required string? Asset { get; set; }
+        
+        [JsonPropertyName("sub_number")]
+        public required string? SubNumber { get; set; }
+        
+        [JsonPropertyName("cost_center")]
+        public required string? CostCenter { get; set; }
+        
+        [JsonPropertyName("wbs_element")]
+        public required string? WBSElement { get; set; }
+        
+        [JsonPropertyName("standg_order")]
+        public required string? StandgOrder { get; set; }
+        
+        [JsonPropertyName("settlement_order")]
+        public required string? SettlementOrder { get; set; }
+        
+        [JsonPropertyName("planning_plant")]
+        public required string? PlanningPlant { get; set; }
+        
+        [JsonPropertyName("planner_group")]
+        public required string? PlannerGroup { get; set; }
+        
+        [JsonPropertyName("main_work_ctr")]
+        public required string? MainWorkCtr { get; set; }
+        
+        [JsonPropertyName("plnt_work_center")]
+        public required string? PlntWorkCenter { get; set; }
+        
+        [JsonPropertyName("catalog_profile")]
+        public required string? CatalogProfile { get; set; }
+
+        [JsonPropertyName("functional_loc")]
+        public required string? FunctionalLoc { get; set; }
+        
+        [JsonPropertyName("superord_equip")]
+        public required string? SuperordEquip { get; set; }
+        
+        [JsonPropertyName("position")]
+        public required string? Position { get; set; }
+        
+        [JsonPropertyName("tech_ident_no")]
+        public required string? TechIdentNo { get; set; }
+        
+        [JsonPropertyName("construction_type_ma")]
+        public required string? ConstructionTypeMa { get; set; }
+        
+        [JsonPropertyName("material")]
+        public required string? Material { get; set; }
+        
+        [JsonPropertyName("material_serial_numb")]
+        public required string? MaterialSerialNumb { get; set; }
+        
+        [JsonPropertyName("config_material")]
+        public required string? ConfigMaterial { get; set; }
+        
+        [JsonPropertyName("status_profile")]
+        public required string? StatusProfile { get; set; }
+        
+        [JsonPropertyName("status_of_an_object")]
+        public required string? StatusOfAnObject { get; set; }
+        
+        [JsonPropertyName("status_without_stsno")]
+        public required string? StatusWithoutStsno { get; set; }
+
+        [JsonPropertyName("sales_org")]
+        public required string? SalesOrg { get; set; }
+        
+        [JsonPropertyName("distr_channel")]
+        public required string? DistrChannel { get; set; }
+        
+        [JsonPropertyName("division")]
+        public required string? Division { get; set; }
+        
+        [JsonPropertyName("sales_office")]
+        public required string? SalesOffice { get; set; }
+        
+        [JsonPropertyName("sales_group")]
+        public required string? SalesGroup { get; set; }
+        
+        [JsonPropertyName("license_no")]
+        public required string? LicenseNo { get; set; }
+        
+        [JsonPropertyName("begin_guarantee_c")]
+        public required DateTime? BeginGuaranteeC { get; set; }
+        
+        [JsonPropertyName("warranty_end_c")]
+        public required DateTime? WarrantyEndC { get; set; }
+        
+        [JsonPropertyName("master_warranty_c")]
+        public required string? MasterWarrantyC { get; set; }
+        
+        [JsonPropertyName("inherit_warranty_c")]
+        public required bool? InheritWarrantyC { get; set; }
+        
+        [JsonPropertyName("pass_on_warrnty_c")]
+        public required bool? PassOnWarrntyC { get; set; }
+        
+        [JsonPropertyName("begin_guarantee_v")]
+        public required DateTime? BeginGuaranteeV { get; set; }
+        
+        [JsonPropertyName("warranty_end_v")]
+        public required DateTime? WarrantyEndV { get; set; }
+        
+        [JsonPropertyName("master_warranty_v")]
+        public required string? MasterWarrantyV { get; set; }
+        
+        [JsonPropertyName("inherit_warranty_v")]
+        public required bool? InheritWarrantyV { get; set; }
+        
+        [JsonPropertyName("pass_on_warr_v")]
+        public required bool? PassOnWarrV { get; set; }
+        
+        [JsonPropertyName("vendor")]
+        public required string? Vendor { get; set; }
+        
+        [JsonPropertyName("customer")]
+        public required string? Customer { get; set; }
+        
+        [JsonPropertyName("end_customer")]
+        public required string? EndCustomer { get; set; }
+        
+        [JsonPropertyName("cur_customer")]
+        public required string? CurCustomer { get; set; }
+        
+        [JsonPropertyName("operator")]
+        public required string? Operator { get; set; }
+        
+        [JsonPropertyName("delivery_date")]
+        public required string? DeliveryDate { get; set; }
+    }    
+    
+
+    public class EquiCreateAttributes
+    {
+        [JsonPropertyName("equipment")]
+        public required string Equipment { get; set; }
+        
+        [JsonPropertyName("class")]
+        public required string Class { get; set; }
+        
+        [JsonPropertyName("characteristics")]
+        public required string Characteristics { get; set; }
+        
+        [JsonPropertyName("char_value")]
+        public required string? CharValue { get; set; }
+    }
+
+
     public static class EquiCreate
     {
 

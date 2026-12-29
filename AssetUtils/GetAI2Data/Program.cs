@@ -60,11 +60,13 @@ namespace AssetUtils.GetAI2Data
                         else
                         {
                             Console.WriteLine($"Output folder`{outputFolder}` does not exist");
+                            return 1;
                         }
                     } 
                     else
                     {
                         Console.WriteLine($"Could not connect to `{dbPath}`");
+                        return 1;
                     }
                     return 0;
                 }   
