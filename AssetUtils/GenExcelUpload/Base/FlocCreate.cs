@@ -5,7 +5,8 @@
 // that can be found in the LICENSE file.
 //
 
-
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using ClosedXML.Excel;
 using Microsoft.Data.Sqlite;
 
@@ -212,6 +213,136 @@ namespace AssetUtils.GenExcelUpload.Base
         [JsonPropertyName("sales_group")]
         public required string? SalesGroup { get; set; }
     }
+
+    public class FlocCreateAddress
+    {
+        [JsonPropertyName("functional_location")]
+        public required string FunctionalLocation { get; set; }
+    
+        [JsonPropertyName("title")]
+        public required string? Title { get; set; }
+        
+        [JsonPropertyName("name1")]
+        public required string? Name1 { get; set; }
+        
+        [JsonPropertyName("name2")]
+        public required string? Name2 { get; set; }
+        
+        [JsonPropertyName("name3")]
+        public required string? Name3 { get; set; }
+        
+        [JsonPropertyName("name4")]
+        public required string? Name4 { get; set; }
+        
+        [JsonPropertyName("search_term1")]
+        public required string? SearchTerm1 { get; set; }
+        
+        [JsonPropertyName("search_term2")]
+        public required string? SearchTerm2 { get; set; }
+        
+        [JsonPropertyName("co_name")]
+        public required string? CoName { get; set; }
+        
+        [JsonPropertyName("building")]
+        public required string? Building { get; set; }
+
+        [JsonPropertyName("floor")]
+        public required string? Floor { get; set; }
+        
+        [JsonPropertyName("room")]
+        public required string? Room { get; set; }
+        
+        [JsonPropertyName("house_no")]
+        public required string? HouseNo { get; set; }
+        
+        [JsonPropertyName("street")]
+        public required string? Street { get; set; }
+        
+        [JsonPropertyName("supplement")]
+        public required string? Supplement { get; set; }
+        
+        [JsonPropertyName("street2")]
+        public required string? Street2 { get; set; }
+        
+        [JsonPropertyName("street3")]
+        public required string? Street3 { get; set; }
+        
+        [JsonPropertyName("street4")]
+        public required string? Street4 { get; set; }
+        
+        [JsonPropertyName("street5")]
+        public required string? Street5 { get; set; }
+        
+        [JsonPropertyName("district")]
+        public required string? District { get; set; }
+        
+        [JsonPropertyName("postal_code")]
+        public required string? PostalCode { get; set; }
+        
+        [JsonPropertyName("city")]
+        public required string? City { get; set; }
+        
+        [JsonPropertyName("other_city")]
+        public required string? OtherCity { get; set; }
+        
+        [JsonPropertyName("country")]
+        public required string? Country { get; set; }
+        
+        [JsonPropertyName("region")]
+        public required string? Region { get; set; }
+        
+        [JsonPropertyName("time_zone")]
+        public required string? TimeZone { get; set; }
+        
+        [JsonPropertyName("tax_jurisdiction")]
+        public required string? TaxJurisdiction { get; set; }
+        
+        [JsonPropertyName("transportation_zone")]
+        public required string? TransportationZone { get; set; }
+        
+        [JsonPropertyName("str_adr_undeliverable")]
+        public required string? StrAdrUndeliverable { get; set; }
+        
+        [JsonPropertyName("structure_group")]
+        public required string? StructureGroup { get; set; }
+        
+        [JsonPropertyName("po_box")]
+        public required string? PoBox { get; set; }
+        
+        [JsonPropertyName("po_box_wo_no")]
+        public required bool? PoBoxWoNo { get; set; }
+        
+        [JsonPropertyName("dlvry_serv_dlvry_no")]
+        public required string? DlvryServDlvryNo { get; set; }
+        
+        [JsonPropertyName("number_of_delivery_service")]
+        public required string? NumberOfDeliveryService { get; set; }
+        
+        [JsonPropertyName("pb_box_postal_code")]
+        public required string? PbBoxPostalCode { get; set; }
+        
+        [JsonPropertyName("po_box_other_city")]
+        public required string? PoBoxOtherCity { get; set; }
+        
+        [JsonPropertyName("po_box_lobby")]
+        public required string? PoBoxLobby { get; set; }
+        
+        [JsonPropertyName("po_box_other_country")]
+        public required string? PoBoxOtherCountry { get; set; }
+        
+        [JsonPropertyName("po_box_undeliverable")]
+        public required string? PoBoxUndeliverable { get; set; }
+        
+        [JsonPropertyName("po_box_other_region")]
+        public required string? PoBoxOtherRegion { get; set; }
+        
+        [JsonPropertyName("company_postal_code")]
+        public required string? CompanyPostalCode { get; set; }
+        
+        [JsonPropertyName("comments")]
+        public required string? Comments { get; set; }
+    }
+
 
     public class FlocCreateAttributes
     {

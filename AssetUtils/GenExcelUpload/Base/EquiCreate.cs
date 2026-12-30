@@ -5,6 +5,8 @@
 // that can be found in the LICENSE file.
 //
 
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using ClosedXML.Excel;
 using Microsoft.Data.Sqlite;
 
