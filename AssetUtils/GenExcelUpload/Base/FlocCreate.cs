@@ -10,6 +10,8 @@ using System.Text.Json.Serialization;
 using ClosedXML.Excel;
 using Microsoft.Data.Sqlite;
 
+
+
 namespace AssetUtils.GenExcelUpload.Base
 {
     
@@ -97,7 +99,7 @@ namespace AssetUtils.GenExcelUpload.Base
         public required string? WorkCenter { get; set; }
         
         [JsonPropertyName("abc_indic")]
-        public required string? ABCIndic { get; set; }
+        public required string? AbcIndic { get; set; }
         
         [JsonPropertyName("sort_field")]
         public required string? SortField { get; set; }
@@ -115,7 +117,7 @@ namespace AssetUtils.GenExcelUpload.Base
         public required string? CostCenter { get; set; }
         
         [JsonPropertyName("wbs_element")]
-        public required string? WBSElement { get; set; }
+        public required string? WbsElement { get; set; }
         
         [JsonPropertyName("standg_order")]
         public required string? StandgOrder { get; set; }
@@ -151,7 +153,7 @@ namespace AssetUtils.GenExcelUpload.Base
         public required bool? InstallationAllowed { get; set; }
         
         [JsonPropertyName("single_inst")]
-        public required string? SingleInst { get; set; }
+        public required bool? SingleInst { get; set; }
         
         [JsonPropertyName("construction_type")]
         public required string? ConstructionType { get; set; }
@@ -357,6 +359,125 @@ namespace AssetUtils.GenExcelUpload.Base
         
         [JsonPropertyName("char_value")]
         public required string? CharValue { get; set; }
+    }
+
+
+    public class OutputFlocCreate : IDisposable
+    {
+
+        private readonly XLWorkbook workbook;
+        private bool disposed;
+
+
+        public OutputFlocCreate(AppSettings appSettings, string destPath)
+        {
+
+            var uploadTemplatePath = appSettings.FlocCreateTemplatePath;
+            File.Copy(uploadTemplatePath, destPath, true);
+            
+            workbook = new XLWorkbook(destPath);
+            disposed = false;
+        }
+
+        public void WriteFlocCreateMasterdata(string jsonPath)
+        {
+            if (!disposed)
+            {
+                var sheet = workbook.Worksheets.Worksheet("FLOC-Functional Location");
+                sheet.Unprotect();
+                var rowIx = 6;
+
+                string jsonContent = File.ReadAllText(jsonPath);
+                FlocCreateMasterdata[] masterdata = JsonSerializer.Deserialize<FlocCreateMasterdata[]>(jsonContent)!;
+                foreach(var item in masterdata)
+                {
+                    if (!string.IsNullOrEmpty(item.FunctionalLocation)) sheet.Cell(rowIx, "A").Value = item.FunctionalLocation;
+                    if (!string.IsNullOrEmpty(item.Description))        sheet.Cell(rowIx, "B").Value = item.Description;
+                    if (!string.IsNullOrEmpty(item.FunctLocCat))        sheet.Cell(rowIx, "C").Value = item.FunctLocCat;
+                    if (!string.IsNullOrEmpty(item.StrIndicator))       sheet.Cell(rowIx, "D").Value = item.StrIndicator;
+                    if (item.Inactive is true)                          sheet.Cell(rowIx, "E").Value = "X";
+                    if (!string.IsNullOrEmpty(item.ObjectType))         sheet.Cell(rowIx, "F").Value = item.ObjectType;
+                    if (!string.IsNullOrEmpty(item.AuthorizGroup))      sheet.Cell(rowIx, "G").Value = item.AuthorizGroup;
+                    if (item.GrossWeight is not null)                   sheet.Cell(rowIx, "H").Value = item.GrossWeight;
+                    if (!string.IsNullOrEmpty(item.UnitOfWeight))       sheet.Cell(rowIx, "I").Value = item.UnitOfWeight;
+                    if (!string.IsNullOrEmpty(item.InventoryNo))        sheet.Cell(rowIx, "J").Value = item.InventoryNo;
+                    if (!string.IsNullOrEmpty(item.SizeDimens))         sheet.Cell(rowIx, "K").Value = item.SizeDimens;
+                    if (item.StartUpDate.HasValue)                      sheet.Cell(rowIx, "L").Value = GenUploadUtils.FormatDate(item.StartUpDate.Value);
+                    if (item.AcquisitionValue is not null)              sheet.Cell(rowIx, "M").Value = item.AcquisitionValue;
+                    if (!string.IsNullOrEmpty(item.Currency))           sheet.Cell(rowIx, "N").Value = item.Currency;
+                    if (item.AcquistionDate.HasValue)                   sheet.Cell(rowIx, "O").Value = GenUploadUtils.FormatDate(item.AcquistionDate.Value);
+                    if (!string.IsNullOrEmpty(item.Manufacturer))       sheet.Cell(rowIx, "P").Value = item.Manufacturer;
+                    if (!string.IsNullOrEmpty(item.ModelNumber))        sheet.Cell(rowIx, "Q").Value = item.ModelNumber;
+                    if (!string.IsNullOrEmpty(item.ManufPartNo))        sheet.Cell(rowIx, "R").Value = item.ManufPartNo;
+                    if (!string.IsNullOrEmpty(item.ManufSerialNo))      sheet.Cell(rowIx, "S").Value = item.ManufSerialNo;
+                    if (!string.IsNullOrEmpty(item.ManufCountry))       sheet.Cell(rowIx, "T").Value = item.ManufCountry;
+                    if (item.ConstructYear is not null)                 sheet.Cell(rowIx, "U").Value = item.ConstructYear.Value;
+                    if (item.ConstructMth is not null)                  sheet.Cell(rowIx, "V").Value = GenUploadUtils.ZeroPad2(item.ConstructMth.Value);
+                    if (!string.IsNullOrEmpty(item.MaintPlant))         sheet.Cell(rowIx, "W").Value = item.MaintPlant;
+                    if (!string.IsNullOrEmpty(item.Location))           sheet.Cell(rowIx, "X").Value = item.Location;
+                    if (!string.IsNullOrEmpty(item.Room))               sheet.Cell(rowIx, "Y").Value = item.Room;
+                    if (!string.IsNullOrEmpty(item.PlantSection))       sheet.Cell(rowIx, "Z").Value = item.PlantSection;
+                    if (!string.IsNullOrEmpty(item.WorkCenter))         sheet.Cell(rowIx, "AA").Value = item.WorkCenter;
+                    if (!string.IsNullOrEmpty(item.AbcIndic))           sheet.Cell(rowIx, "AB").Value = item.AbcIndic;
+                    if (!string.IsNullOrEmpty(item.SortField))          sheet.Cell(rowIx, "AC").Value = item.SortField;
+                    if (!string.IsNullOrEmpty(item.BusinessArea))       sheet.Cell(rowIx, "AD").Value = item.BusinessArea;
+                    if (!string.IsNullOrEmpty(item.Asset))              sheet.Cell(rowIx, "AE").Value = item.Asset;
+                    if (!string.IsNullOrEmpty(item.SubNumber))          sheet.Cell(rowIx, "AF").Value = item.SubNumber;
+                    if (!string.IsNullOrEmpty(item.CostCenter))         sheet.Cell(rowIx, "AG").Value = item.CostCenter;
+                    if (!string.IsNullOrEmpty(item.WbsElement))         sheet.Cell(rowIx, "AH").Value = item.WbsElement;
+                    if (!string.IsNullOrEmpty(item.StandgOrder))        sheet.Cell(rowIx, "AI").Value = item.StandgOrder;
+                    if (!string.IsNullOrEmpty(item.SettlementOrder))    sheet.Cell(rowIx, "AJ").Value = item.SettlementOrder;
+                    if (!string.IsNullOrEmpty(item.PlanningPlant))      sheet.Cell(rowIx, "AK").Value = item.PlanningPlant;
+                    if (!string.IsNullOrEmpty(item.PlannerGroup))       sheet.Cell(rowIx, "AL").Value = item.PlannerGroup;
+                    if (!string.IsNullOrEmpty(item.MainWorkCtr))        sheet.Cell(rowIx, "AM").Value = item.MainWorkCtr;
+                    if (!string.IsNullOrEmpty(item.PlntWorkCenter))     sheet.Cell(rowIx, "AN").Value = item.PlntWorkCenter;
+                    if (!string.IsNullOrEmpty(item.CatalogProfile))     sheet.Cell(rowIx, "AO").Value = item.CatalogProfile;
+                    if (!string.IsNullOrEmpty(item.SupFunctLoc))        sheet.Cell(rowIx, "AP").Value = item.SupFunctLoc;
+                    if (item.Position is not null)                      sheet.Cell(rowIx, "AQ").Value = GenUploadUtils.ZeroPad4(item.Position.Value);
+                    if (!string.IsNullOrEmpty(item.RefLocation))        sheet.Cell(rowIx, "AR").Value = item.RefLocation;
+                    if (item.AcquisitionValue is not null)              sheet.Cell(rowIx, "AS").Value = item.AcquisitionValue;
+                    if (item.SingleInst is true)                        sheet.Cell(rowIx, "AT").Value = "X";
+                    if (!string.IsNullOrEmpty(item.ConstructionType))   sheet.Cell(rowIx, "AU").Value = item.ConstructionType;
+                    if (!string.IsNullOrEmpty(item.StatusProfile))      sheet.Cell(rowIx, "AV").Value = item.StatusProfile;
+                    if (!string.IsNullOrEmpty(item.UserStatus))         sheet.Cell(rowIx, "AW").Value = item.UserStatus;
+                    if (!string.IsNullOrEmpty(item.StatusOfAnObject))   sheet.Cell(rowIx, "AX").Value = item.StatusOfAnObject;
+                    if (!string.IsNullOrEmpty(item.StatusWithoutStsno)) sheet.Cell(rowIx, "AY").Value = item.StatusWithoutStsno;
+                    if (item.BeginGuaranteeC.HasValue)                  sheet.Cell(rowIx, "AZ").Value = GenUploadUtils.FormatDate(item.BeginGuaranteeC.Value);
+                    if (item.WarrantyEndC.HasValue)                     sheet.Cell(rowIx, "BA").Value = GenUploadUtils.FormatDate(item.WarrantyEndC.Value);
+                    if (!string.IsNullOrEmpty(item.MasterWarrantyC))    sheet.Cell(rowIx, "BB").Value = item.MasterWarrantyC;
+                    if (item.InheritWarrantyC is true)                  sheet.Cell(rowIx, "BC").Value = "X";
+                    if (item.PassOnWarrantyC is true)                   sheet.Cell(rowIx, "BD").Value = "X";
+                    if (item.BeginGuaranteeV.HasValue)                  sheet.Cell(rowIx, "BE").Value = GenUploadUtils.FormatDate(item.BeginGuaranteeV.Value);
+                    if (item.WarrantyEndV.HasValue)                     sheet.Cell(rowIx, "BF").Value = GenUploadUtils.FormatDate(item.WarrantyEndV.Value);
+                    if (!string.IsNullOrEmpty(item.MasterWarrantyV))    sheet.Cell(rowIx, "BG").Value = item.MasterWarrantyV;
+                    if (item.InheritWarrantyV is true)                  sheet.Cell(rowIx, "BH").Value = "X";
+                    if (item.PassOnWarrantyV is true)                   sheet.Cell(rowIx, "BI").Value = "X";
+                    if (!string.IsNullOrEmpty(item.SalesOrg))           sheet.Cell(rowIx, "BJ").Value = item.SalesOrg;
+                    if (!string.IsNullOrEmpty(item.DistrChannel))       sheet.Cell(rowIx, "BK").Value = item.DistrChannel;
+                    if (!string.IsNullOrEmpty(item.Division))           sheet.Cell(rowIx, "BL").Value = item.Division;
+                    if (!string.IsNullOrEmpty(item.SalesOffice))        sheet.Cell(rowIx, "BM").Value = item.SalesOffice;
+                    if (!string.IsNullOrEmpty(item.SalesGroup))         sheet.Cell(rowIx, "BN").Value = item.SalesGroup;
+                }
+            }
+        }
+
+        public void Save()
+        {
+            if (!disposed)
+            {
+                workbook.Save();
+            }
+        }
+
+        public void Dispose()
+        {
+            if (!disposed)
+            {
+                workbook.Dispose();
+                disposed = true;
+            }
+            
+        }
     }
 
 
