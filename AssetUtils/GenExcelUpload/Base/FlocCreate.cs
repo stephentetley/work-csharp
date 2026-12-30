@@ -346,7 +346,7 @@ namespace AssetUtils.GenExcelUpload.Base
     }
 
 
-    public class FlocCreateAttributes
+    public class FlocCreateAttribute
     {
         [JsonPropertyName("functional_location")]
         public required string FunctionalLocation { get; set; }
@@ -362,14 +362,14 @@ namespace AssetUtils.GenExcelUpload.Base
     }
 
 
-    public class OutputFlocCreate : IDisposable
+    public class FlocCreateWriter : IDisposable
     {
 
         private readonly XLWorkbook workbook;
         private bool disposed;
 
 
-        public OutputFlocCreate(AppSettings appSettings, string destPath)
+        public FlocCreateWriter(AppSettings appSettings, string destPath)
         {
 
             var uploadTemplatePath = appSettings.FlocCreateTemplatePath;
@@ -379,7 +379,7 @@ namespace AssetUtils.GenExcelUpload.Base
             disposed = false;
         }
 
-        public void WriteFlocCreateMasterdata(string jsonPath)
+        public void TellFlocCreateMasterdata(string jsonPath)
         {
             if (!disposed)
             {
@@ -457,6 +457,87 @@ namespace AssetUtils.GenExcelUpload.Base
                     if (!string.IsNullOrEmpty(item.Division))           sheet.Cell(rowIx, "BL").Value = item.Division;
                     if (!string.IsNullOrEmpty(item.SalesOffice))        sheet.Cell(rowIx, "BM").Value = item.SalesOffice;
                     if (!string.IsNullOrEmpty(item.SalesGroup))         sheet.Cell(rowIx, "BN").Value = item.SalesGroup;
+                    rowIx++;
+                }
+            }
+        }
+
+        public void TellFlocCreateAddresses(string jsonPath)
+        {
+            if (!disposed)
+            {
+                var sheet = workbook.Worksheets.Worksheet("FLOC - Address Maintenance");
+                sheet.Unprotect();
+                var rowIx = 6;
+
+                string jsonContent = File.ReadAllText(jsonPath);
+                FlocCreateAddress[] addresses = JsonSerializer.Deserialize<FlocCreateAddress[]>(jsonContent)!;
+                foreach(var item in addresses)
+                {
+                    if (!string.IsNullOrEmpty(item.FunctionalLocation)) sheet.Cell(rowIx, "A").Value = item.FunctionalLocation;
+                    if (!string.IsNullOrEmpty(item.Title))              sheet.Cell(rowIx, "B").Value = item.Title;
+                    if (!string.IsNullOrEmpty(item.Name1))              sheet.Cell(rowIx, "C").Value = item.Name1;
+                    if (!string.IsNullOrEmpty(item.Name2))              sheet.Cell(rowIx, "D").Value = item.Name2;
+                    if (!string.IsNullOrEmpty(item.Name3))              sheet.Cell(rowIx, "E").Value = item.Name3;
+                    if (!string.IsNullOrEmpty(item.Name4))              sheet.Cell(rowIx, "F").Value = item.Name4;
+                    if (!string.IsNullOrEmpty(item.SearchTerm1))        sheet.Cell(rowIx, "G").Value = item.SearchTerm1;
+                    if (!string.IsNullOrEmpty(item.SearchTerm2))        sheet.Cell(rowIx, "H").Value = item.SearchTerm2;
+                    if (!string.IsNullOrEmpty(item.CoName))             sheet.Cell(rowIx, "I").Value = item.CoName;
+                    if (!string.IsNullOrEmpty(item.Building))           sheet.Cell(rowIx, "J").Value = item.Building;
+                    if (!string.IsNullOrEmpty(item.Floor))              sheet.Cell(rowIx, "K").Value = item.Floor;
+                    if (!string.IsNullOrEmpty(item.Room))               sheet.Cell(rowIx, "L").Value = item.Room;
+                    if (!string.IsNullOrEmpty(item.HouseNo))            sheet.Cell(rowIx, "M").Value = item.HouseNo;
+                    if (!string.IsNullOrEmpty(item.Street))             sheet.Cell(rowIx, "N").Value = item.Street;
+                    if (!string.IsNullOrEmpty(item.Supplement))         sheet.Cell(rowIx, "O").Value = item.Supplement;
+                    if (!string.IsNullOrEmpty(item.Street2))            sheet.Cell(rowIx, "P").Value = item.Street2;
+                    if (!string.IsNullOrEmpty(item.Street3))            sheet.Cell(rowIx, "Q").Value = item.Street3;
+                    if (!string.IsNullOrEmpty(item.Street4))            sheet.Cell(rowIx, "R").Value = item.Street4;
+                    if (!string.IsNullOrEmpty(item.Street5))            sheet.Cell(rowIx, "S").Value = item.Street5;
+                    if (!string.IsNullOrEmpty(item.District))           sheet.Cell(rowIx, "T").Value = item.District;
+                    if (!string.IsNullOrEmpty(item.PostalCode))         sheet.Cell(rowIx, "U").Value = item.PostalCode;
+                    if (!string.IsNullOrEmpty(item.City))               sheet.Cell(rowIx, "V").Value = item.City;
+                    if (!string.IsNullOrEmpty(item.OtherCity))          sheet.Cell(rowIx, "W").Value = item.OtherCity;
+                    if (!string.IsNullOrEmpty(item.Country))            sheet.Cell(rowIx, "X").Value = item.Country;
+                    if (!string.IsNullOrEmpty(item.Region))             sheet.Cell(rowIx, "Y").Value = item.Region;
+                    if (!string.IsNullOrEmpty(item.TimeZone))           sheet.Cell(rowIx, "Z").Value = item.TimeZone;
+                    if (!string.IsNullOrEmpty(item.TaxJurisdiction))    sheet.Cell(rowIx, "AA").Value = item.TaxJurisdiction;
+                    if (!string.IsNullOrEmpty(item.TransportationZone)) sheet.Cell(rowIx, "AB").Value = item.TransportationZone;
+                    if (!string.IsNullOrEmpty(item.StrAdrUndeliverable))        sheet.Cell(rowIx, "AC").Value = item.StrAdrUndeliverable;
+                    if (!string.IsNullOrEmpty(item.StructureGroup))     sheet.Cell(rowIx, "AD").Value = item.StructureGroup;
+                    if (!string.IsNullOrEmpty(item.PoBox))              sheet.Cell(rowIx, "AE").Value = item.PoBox;
+                    if (item.PoBoxWoNo is true)                         sheet.Cell(rowIx, "AF").Value = "X";
+                    if (!string.IsNullOrEmpty(item.DlvryServDlvryNo))   sheet.Cell(rowIx, "AG").Value = item.DlvryServDlvryNo;
+                    if (!string.IsNullOrEmpty(item.NumberOfDeliveryService))       sheet.Cell(rowIx, "AH").Value = item.NumberOfDeliveryService;
+                    if (!string.IsNullOrEmpty(item.PbBoxPostalCode))    sheet.Cell(rowIx, "AI").Value = item.PbBoxPostalCode;
+                    if (!string.IsNullOrEmpty(item.PoBoxOtherCity))     sheet.Cell(rowIx, "AJ").Value = item.PoBoxOtherCity;
+                    if (!string.IsNullOrEmpty(item.PoBoxLobby))         sheet.Cell(rowIx, "AK").Value = item.PoBoxLobby;
+                    if (!string.IsNullOrEmpty(item.PoBoxOtherCountry))  sheet.Cell(rowIx, "AL").Value = item.PoBoxOtherCity;
+                    if (!string.IsNullOrEmpty(item.PoBoxUndeliverable)) sheet.Cell(rowIx, "AM").Value = item.PoBoxUndeliverable;
+                    if (!string.IsNullOrEmpty(item.PoBoxOtherRegion))   sheet.Cell(rowIx, "AN").Value = item.PoBoxOtherRegion;
+                    if (!string.IsNullOrEmpty(item.CompanyPostalCode))  sheet.Cell(rowIx, "AO").Value = item.CompanyPostalCode;
+                    if (!string.IsNullOrEmpty(item.Comments))           sheet.Cell(rowIx, "AP").Value = item.Comments;
+                    rowIx++;
+                }
+            }
+        }
+
+        public void TellFlocCreateAttributes(string jsonPath)
+        {
+            if (!disposed)
+            {
+                var sheet = workbook.Worksheets.Worksheet("FLOC-Classification");
+                sheet.Unprotect();
+                var rowIx = 6;
+
+                string jsonContent = File.ReadAllText(jsonPath);
+                FlocCreateAttribute[] attributes = JsonSerializer.Deserialize<FlocCreateAttribute[]>(jsonContent)!;
+                foreach(var item in attributes)
+                {
+                    if (!string.IsNullOrEmpty(item.FunctionalLocation)) sheet.Cell(rowIx, "A").Value = item.FunctionalLocation;
+                    if (!string.IsNullOrEmpty(item.Class))              sheet.Cell(rowIx, "B").Value = item.Class;
+                    if (!string.IsNullOrEmpty(item.Characteristics))    sheet.Cell(rowIx, "C").Value = item.Characteristics;
+                    if (!string.IsNullOrEmpty(item.CharValue))          sheet.Cell(rowIx, "D").Value = item.CharValue;
+                    rowIx++;
                 }
             }
         }

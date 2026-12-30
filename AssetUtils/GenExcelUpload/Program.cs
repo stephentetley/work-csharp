@@ -17,6 +17,23 @@ namespace AssetUtils.GenExcelUpload
     class Program
     {
 
+        static void RunFlocCreate(AppSettings appSettings, string destPath, string? masterdataJson, string? addressesJson, string? attributesJson)
+        {
+            var fc = new FlocCreateWriter(appSettings, destPath);
+            
+            if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
+                fc.TellFlocCreateMasterdata(masterdataJson);
+            };
+            if(!string.IsNullOrEmpty(addressesJson) && File.Exists(addressesJson)) {
+                fc.TellFlocCreateAddresses(addressesJson);
+            };
+            if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
+                fc.TellFlocCreateAttributes(attributesJson);
+            };
+            fc.Save();
+
+        }
+
         static int Main(string[] args) 
         {
 
@@ -31,21 +48,32 @@ namespace AssetUtils.GenExcelUpload
                 new Option<string>("--database_file")
                 {
                     Description = "The SQLite database file",
-                    Required = true
+                    Required = false
                 },
                 new Option<string>("--upload_type")
                 {
                     Description = "The upload type to be created (FlocCreate|FlocChange|EquiCreate|EquiChange)",
                     Required = true
                 },                
-                new Option<string>("--output_folder")
+                new Option<string>("--output_file")
                 {
-                    Description = "Output foldere for *.xlsx files",
+                    Description = "Output file name - should have *.xlsx extension",
                     Required = true
                 },
-                new Option<string>("--output_basename")
+                new Option<string>("--masterdata_json")
                 {
-                    Description = "Base file name for output - the name will be suffixed with the upload format",
+                    Description = "Json masterdata file",
+                    Required = false
+                },
+                new Option<string>("--addresses_json")
+                {
+                    Description = "Json addresses file",
+                    Required = false
+                },
+                
+                new Option<string>("--classifications_json")
+                {
+                    Description = "Json classfications (attributes) file",
                     Required = false
                 },
             };
@@ -53,33 +81,31 @@ namespace AssetUtils.GenExcelUpload
             {
 
                 if (appSettings != null 
-                        && parseResult.GetValue<string>("--database_file") is string databaseFile
                         && parseResult.GetValue<string>("--upload_type") is string uploadType 
-                        && parseResult.GetValue<string>("--output_folder") is string outputFolder)
+                        && parseResult.GetValue<string>("--output_file") is string outputFile)
                 {
                     Console.WriteLine($"GenExcelUpload:");
-                    Console.WriteLine($"{databaseFile}");
-                    Console.WriteLine($"{outputFolder}");
+                    Console.WriteLine($"Output file: {outputFile}");
                     
-                    using var connection = new SqliteConnection($"Data Source={databaseFile}");
-                    connection.Open();
+                    var masterdataJson = parseResult.GetValue<string?>("--masterdata_json");
+                    var attributesJson = parseResult.GetValue<string?>("--classifications_json");
 
-                    string? nameRoot = parseResult.GetValue<string>("--output_basename");
                     
                     switch (uploadType)
                     {
                         case "FlocCreate":
-                            FlocCreate.WriteFlocCreateUpload(connection, appSettings, outputFolder, nameRoot);
+                            var addressesJson = parseResult.GetValue<string?>("--addresses_json");
+                            RunFlocCreate(appSettings, outputFile, masterdataJson, addressesJson, attributesJson);
                             break;
-                        case "FlocChange":
-                            FlocChange.WriteFlocChangeUpload(connection, appSettings, outputFolder, nameRoot);
-                            break;
-                        case "EquiCreate":
-                            EquiCreate.WriteEquiCreateUpload(connection, appSettings, outputFolder, nameRoot);
-                            break;
-                        case "EquiChange":
-                            EquiChange.WriteEquiChangeUpload(connection, appSettings, outputFolder, nameRoot);
-                            break;
+                        // case "FlocChange":
+                        //     FlocChange.WriteFlocChangeUpload(connection, appSettings, outputFolder, nameRoot);
+                        //     break;
+                        // case "EquiCreate":
+                        //     EquiCreate.WriteEquiCreateUpload(connection, appSettings, outputFolder, nameRoot);
+                        //     break;
+                        // case "EquiChange":
+                        //     EquiChange.WriteEquiChangeUpload(connection, appSettings, outputFolder, nameRoot);
+                        //     break;
                         default:
                             Console.WriteLine($"Unrecognized upload-type option: {uploadType}");
                             return 1;
