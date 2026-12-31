@@ -5,288 +5,400 @@
 // that can be found in the LICENSE file.
 //
 
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using ClosedXML.Excel;
-using Microsoft.Data.Sqlite;
 
 namespace AssetUtils.GenExcelUpload.Base 
 {
 
-    public static class EquiChange
+    public class EquiChangeMasterdata
+    {
+        [JsonPropertyName("equipment")]
+        public required string Equipment { get; set; }
+        
+        [JsonPropertyName("description")]
+        public required string? Description { get; set; }
+        
+        [JsonPropertyName("inactive")]
+        public required bool? Inactive { get; set; }
+        
+        [JsonPropertyName("object_type")]
+        public required string? ObjectType { get; set; }
+        
+        [JsonPropertyName("authoriz_group")]
+        public required string? AuthorizGroup { get; set; }
+        
+        [JsonPropertyName("gross_weight")]
+        public required decimal? GrossWeight { get; set; }
+        
+        [JsonPropertyName("unit_of_weight")]
+        public required string? UnitOfWeight { get; set; }
+        
+        [JsonPropertyName("inventory_no")]
+        public required string? InventoryNo { get; set; }
+        
+        [JsonPropertyName("size_dimens")]
+        public required string? SizeDimens { get; set; }
+        
+        [JsonPropertyName("start_up_date")]
+        public required DateTime? StartUpDate { get; set; }
+
+        [JsonPropertyName("acquistn_value")]
+        public required decimal? AcquistnValue { get; set; }
+        
+        [JsonPropertyName("currency")]
+        public required string? Currency { get; set; }
+
+        [JsonPropertyName("acquistion_date")]
+        public required DateTime? AcquistionDate { get; set; }
+        
+        [JsonPropertyName("manufacturer")]
+        public required string? Manufacturer { get; set; }
+        
+        [JsonPropertyName("model_number")]
+        public required string? ModelNumber { get; set; }
+        
+        [JsonPropertyName("manuf_part_no")]
+        public required string? ManufPartNo { get; set; }
+        
+        [JsonPropertyName("manuf_serial_no")]
+        public required string? ManufSerialNo { get; set; }
+        
+        [JsonPropertyName("manuf_country")]
+        public required string? ManufCountry { get; set; }
+        
+        [JsonPropertyName("construct_year")]
+        public required int? ConstructYear { get; set; }
+        
+        [JsonPropertyName("construct_mth")]
+        public required int? ConstructMth { get; set; }
+        
+        [JsonPropertyName("maint_plant")]
+        public required string? MaintPlant { get; set; }
+        
+        [JsonPropertyName("plant_section")]
+        public required string? PlantSection { get; set; }
+        
+        [JsonPropertyName("location")]
+        public required string? Location { get; set; }
+        
+        [JsonPropertyName("room")]
+        public required string? Room { get; set; }
+        
+        [JsonPropertyName("abc_indic")]
+        public required string? AbcIndic { get; set; }
+        
+        [JsonPropertyName("work_center")]
+        public required string? WorkCenter { get; set; }
+        
+        [JsonPropertyName("sort_field")]
+        public required string? SortField { get; set; }
+        
+        [JsonPropertyName("business_area")]
+        public required string? BusinessArea { get; set; }
+        
+        [JsonPropertyName("asset")]
+        public required string? Asset { get; set; }
+        
+        [JsonPropertyName("sub_number")]
+        public required string? SubNumber { get; set; }
+        
+        [JsonPropertyName("cost_center")]
+        public required string? CostCenter { get; set; }
+        
+        [JsonPropertyName("wbs_element")]
+        public required string? WbsElement { get; set; }
+        
+        [JsonPropertyName("standg_order")]
+        public required string? StandgOrder { get; set; }
+        
+        [JsonPropertyName("settlement_order")]
+        public required string? SettlementOrder { get; set; }
+        
+        [JsonPropertyName("planning_plant")]
+        public required string? PlanningPlant { get; set; }
+        
+        [JsonPropertyName("planner_group")]
+        public required string? PlannerGroup { get; set; }
+        
+        [JsonPropertyName("main_work_ctr")]
+        public required string? MainWorkCtr { get; set; }
+        
+        [JsonPropertyName("plnt_work_center")]
+        public required string? PlntWorkCenter { get; set; }
+        
+        [JsonPropertyName("catalog_profile")]
+        public required string? CatalogProfile { get; set; }
+
+        [JsonPropertyName("functional_loc")]
+        public required string? FunctionalLoc { get; set; }
+        
+        [JsonPropertyName("superord_equip")]
+        public required string? SuperordEquip { get; set; }
+        
+        [JsonPropertyName("position")]
+        public required int? Position { get; set; }
+        
+        [JsonPropertyName("tech_ident_no")]
+        public required string? TechIdentNo { get; set; }
+        
+        [JsonPropertyName("construction_type_ma")]
+        public required string? ConstructionTypeMa { get; set; }
+        
+        [JsonPropertyName("material")]
+        public required string? Material { get; set; }
+        
+        [JsonPropertyName("material_serial_numb")]
+        public required string? MaterialSerialNumb { get; set; }
+        
+        [JsonPropertyName("config_material")]
+        public required string? ConfigMaterial { get; set; }
+        
+        [JsonPropertyName("status_profile")]
+        public required string? StatusProfile { get; set; }
+        
+        [JsonPropertyName("status_of_an_object")]
+        public required string? StatusOfAnObject { get; set; }
+        
+        [JsonPropertyName("status_without_stsno")]
+        public required string? StatusWithoutStsno { get; set; }
+
+        [JsonPropertyName("sales_org")]
+        public required string? SalesOrg { get; set; }
+        
+        [JsonPropertyName("distr_channel")]
+        public required string? DistrChannel { get; set; }
+        
+        [JsonPropertyName("division")]
+        public required string? Division { get; set; }
+        
+        [JsonPropertyName("sales_office")]
+        public required string? SalesOffice { get; set; }
+        
+        [JsonPropertyName("sales_group")]
+        public required string? SalesGroup { get; set; }
+        
+        [JsonPropertyName("license_no")]
+        public required string? LicenseNo { get; set; }
+        
+        [JsonPropertyName("begin_guarantee_c")]
+        public required DateTime? BeginGuaranteeC { get; set; }
+        
+        [JsonPropertyName("warranty_end_c")]
+        public required DateTime? WarrantyEndC { get; set; }
+        
+        [JsonPropertyName("master_warranty_c")]
+        public required string? MasterWarrantyC { get; set; }
+        
+        [JsonPropertyName("inherit_warranty_c")]
+        public required bool? InheritWarrantyC { get; set; }
+        
+        [JsonPropertyName("pass_on_warrnty_c")]
+        public required bool? PassOnWarrntyC { get; set; }
+        
+        [JsonPropertyName("begin_guarantee_v")]
+        public required DateTime? BeginGuaranteeV { get; set; }
+        
+        [JsonPropertyName("warranty_end_v")]
+        public required DateTime? WarrantyEndV { get; set; }
+        
+        [JsonPropertyName("master_warranty_v")]
+        public required string? MasterWarrantyV { get; set; }
+        
+        [JsonPropertyName("inherit_warranty_v")]
+        public required bool? InheritWarrantyV { get; set; }
+        
+        [JsonPropertyName("pass_on_warr_v")]
+        public required bool? PassOnWarrV { get; set; }
+        
+        [JsonPropertyName("vendor")]
+        public required string? Vendor { get; set; }
+        
+        [JsonPropertyName("customer")]
+        public required string? Customer { get; set; }
+        
+        [JsonPropertyName("end_customer")]
+        public required string? EndCustomer { get; set; }
+        
+        [JsonPropertyName("cur_customer")]
+        public required string? CurCustomer { get; set; }
+        
+        [JsonPropertyName("operator")]
+        public required string? Operator { get; set; }
+        
+        [JsonPropertyName("delivery_date")]
+        public required DateTime? DeliveryDate { get; set; }
+    }    
+    
+
+    public class EquiChangeAttribute
+    {
+        [JsonPropertyName("equipment")]
+        public required string Equipment { get; set; }
+
+        [JsonPropertyName("class")]
+        public required string Class { get; set; }
+
+        [JsonPropertyName("characteristics")]
+        public required string Characteristics { get; set; }
+
+        [JsonPropertyName("char_value")]
+        public required string? CharValue { get; set; }
+
+        [JsonPropertyName("std_class_indicator")]
+        public required bool? StdClassIndicator { get; set; }
+
+        [JsonPropertyName("class_delete_ind")]
+        public required bool? ClassDeleteInd { get; set; }
+    }
+
+    public class EquiChangeWriter : IDisposable
     {
 
-        public static void WriteEquiChangeUpload(SqliteConnection conn, AppSettings appSettings, string outputFolder, string? nameRoot)
-        {
-            string MakeOutputName(){
-                if (nameRoot is string root)
-                {
-                    var name1 = $"{root}_EQUI_CHANGE.xlsx";
-                    return Path.Combine(outputFolder, name1);
-                }
-                else
-                {
-                    var name1 =  $"EQUI_CHANGE.xlsx";
-                    return Path.Combine(outputFolder, name1);
-                }
-            };
-            using var cmd = conn.CreateCommand();
-            var query = 
-                """
-                with cte as (
-                    select max(equipment) as max_equi from equi_change_equipment_data
-                    union
-                    select max(equipment) as max_equi from equi_change_classification
-                )
-                select max(max_equi) from cte;
-                """;
-            cmd.CommandText = query;
-            if (cmd.ExecuteScalar() is string maxEqui)
-            {
-                var uploadTemplatePath = appSettings.EquiChangeTemplatePath;
-                var dest = MakeOutputName();
-                GenExcelUpload1(conn, uploadTemplatePath, dest);
-            }
-            else
-            {
-                Console.WriteLine($"EquiChange - empty");
-            }
+        private readonly XLWorkbook workbook;
+        private bool disposed;
 
+
+        public EquiChangeWriter(AppSettings appSettings, string destPath)
+        {
+
+            var uploadTemplatePath = appSettings.EquiChangeTemplatePath;
+            File.Copy(uploadTemplatePath, destPath, true);
+            
+            workbook = new XLWorkbook(destPath);
+            disposed = false;
         }
 
-        private static void GenExcelUpload1(SqliteConnection conn, string uploadTemplatePath, string dest)
+        public void TellEquiChangeMasterdata(string jsonPath)
         {
-            File.Copy(uploadTemplatePath, dest, true);
-            
-            using var wb = new XLWorkbook(dest);
-
-            // "Change Request Header" tab
-            string query = 
-                $"""
-                SELECT 
-                    t.change_request,
-                    t.change_request_description,
-                    t.priority,
-                    t.due_date
-                FROM equi_change_change_request_header t;
-                """;
-            var ws = wb.Worksheets.Worksheet("Change Request Header");
-            ws.Unprotect();
-            
-            using var cmd1 = new SqliteCommand(query, conn);
-            using var reader1 = cmd1.ExecuteReader();
-            var row = 6;
-            while (reader1.Read())
+            if (!disposed)
             {
-                if (!reader1.IsDBNull(0)) ws.Cell(row, "A").Value = reader1.GetString(0);   // Change Request
-                if (!reader1.IsDBNull(1)) ws.Cell(row, "B").Value = reader1.GetString(1);   // Change Request Description
-                if (!reader1.IsDBNull(2)) ws.Cell(row, "C").Value = reader1.GetString(2);   // Priority
-                if (!reader1.IsDBNull(3)) ws.Cell(row, "D").Value = reader1.GetString(3);   // Due Date
-                row++;
-            };
+                var sheet = workbook.Worksheets.Worksheet("EQ-Equipment Data");
+                sheet.Unprotect();
+                var rowIx = 6;
 
-            // "Change Request Notes" tab
-            query = 
-                $"""
-                SELECT 
-                    t.notes
-                FROM equi_change_change_request_notes t;
-                """;
-            ws = wb.Worksheets.Worksheet("Change Request Header");
-            ws.Unprotect();
-            using var cmd2 = new SqliteCommand(query, conn);
-            using var reader2 = cmd2.ExecuteReader();
-            row = 5;
-            while (reader2.Read())
-            {
-                if (!reader2.IsDBNull(0)) ws.Cell(row, "A").Value = reader2.GetString(0);   // usmd_note
-                row++;
-            };
+                string jsonContent = File.ReadAllText(jsonPath);
+                EquiChangeMasterdata[] masterdata = JsonSerializer.Deserialize<EquiChangeMasterdata[]>(jsonContent)!;
+                foreach(var item in masterdata)
+                {
+                    if (!string.IsNullOrEmpty(item.Equipment))          sheet.Cell(rowIx, "A").Value = item.Equipment;
+                    if (!string.IsNullOrEmpty(item.Description))        sheet.Cell(rowIx, "B").Value = item.Description;
+                    if (item.Inactive is true)                          sheet.Cell(rowIx, "C").Value = "X";
+                    if (!string.IsNullOrEmpty(item.ObjectType))         sheet.Cell(rowIx, "D").Value = item.ObjectType;
+                    if (!string.IsNullOrEmpty(item.AuthorizGroup))      sheet.Cell(rowIx, "E").Value = item.AuthorizGroup;
+                    if (item.GrossWeight is not null)                   sheet.Cell(rowIx, "F").Value = item.GrossWeight;
+                    if (!string.IsNullOrEmpty(item.UnitOfWeight))       sheet.Cell(rowIx, "G").Value = item.UnitOfWeight;
+                    if (!string.IsNullOrEmpty(item.InventoryNo))        sheet.Cell(rowIx, "H").Value = item.InventoryNo;
+                    if (!string.IsNullOrEmpty(item.SizeDimens))         sheet.Cell(rowIx, "I").Value = item.SizeDimens;
+                    if (item.StartUpDate.HasValue)                      sheet.Cell(rowIx, "J").Value = GenUploadUtils.FormatDate(item.StartUpDate.Value);
+                    if (item.AcquistnValue is not null)                 sheet.Cell(rowIx, "K").Value = item.AcquistnValue;
+                    if (!string.IsNullOrEmpty(item.Currency))           sheet.Cell(rowIx, "L").Value = item.Currency;
+                    if (item.AcquistionDate.HasValue)                   sheet.Cell(rowIx, "M").Value = GenUploadUtils.FormatDate(item.AcquistionDate.Value);
+                    if (!string.IsNullOrEmpty(item.Manufacturer))       sheet.Cell(rowIx, "N").Value = item.Manufacturer;
+                    if (!string.IsNullOrEmpty(item.ModelNumber))        sheet.Cell(rowIx, "O").Value = item.ModelNumber;
+                    if (!string.IsNullOrEmpty(item.ManufPartNo))        sheet.Cell(rowIx, "P").Value = item.ManufPartNo;
+                    if (!string.IsNullOrEmpty(item.ManufSerialNo))      sheet.Cell(rowIx, "Q").Value = item.ManufSerialNo;
+                    if (!string.IsNullOrEmpty(item.ManufCountry))       sheet.Cell(rowIx, "R").Value = item.ManufCountry;
+                    if (item.ConstructYear is not null)                 sheet.Cell(rowIx, "S").Value = item.ConstructYear.Value;
+                    if (item.ConstructMth is not null)                  sheet.Cell(rowIx, "T").Value = GenUploadUtils.ZeroPad2(item.ConstructMth.Value);
+                    if (!string.IsNullOrEmpty(item.MaintPlant))         sheet.Cell(rowIx, "U").Value = item.MaintPlant;
+                    if (!string.IsNullOrEmpty(item.PlantSection))       sheet.Cell(rowIx, "V").Value = item.PlantSection;
+                    if (!string.IsNullOrEmpty(item.Location))           sheet.Cell(rowIx, "W").Value = item.Location;
+                    if (!string.IsNullOrEmpty(item.Room))               sheet.Cell(rowIx, "X").Value = item.Room;
+                    if (!string.IsNullOrEmpty(item.AbcIndic))           sheet.Cell(rowIx, "Y").Value = item.AbcIndic;
+                    if (!string.IsNullOrEmpty(item.WorkCenter))         sheet.Cell(rowIx, "Z").Value = item.WorkCenter;
+                    if (!string.IsNullOrEmpty(item.SortField))          sheet.Cell(rowIx, "AA").Value = item.SortField;
+                    if (!string.IsNullOrEmpty(item.BusinessArea))       sheet.Cell(rowIx, "AB").Value = item.BusinessArea;
+                    if (!string.IsNullOrEmpty(item.Asset))              sheet.Cell(rowIx, "AC").Value = item.Asset;
+                    if (!string.IsNullOrEmpty(item.SubNumber))          sheet.Cell(rowIx, "AD").Value = item.SubNumber;
+                    if (!string.IsNullOrEmpty(item.CostCenter))         sheet.Cell(rowIx, "AE").Value = item.CostCenter;
+                    if (!string.IsNullOrEmpty(item.WbsElement))         sheet.Cell(rowIx, "AF").Value = item.WbsElement;
+                    if (!string.IsNullOrEmpty(item.StandgOrder))        sheet.Cell(rowIx, "AG").Value = item.StandgOrder;
+                    if (!string.IsNullOrEmpty(item.SettlementOrder))    sheet.Cell(rowIx, "AH").Value = item.SettlementOrder;
+                    if (!string.IsNullOrEmpty(item.PlanningPlant))      sheet.Cell(rowIx, "AI").Value = item.PlanningPlant;
+                    if (!string.IsNullOrEmpty(item.PlannerGroup))       sheet.Cell(rowIx, "AJ").Value = item.PlannerGroup;
+                    if (!string.IsNullOrEmpty(item.MainWorkCtr))        sheet.Cell(rowIx, "AK").Value = item.MainWorkCtr;
+                    if (!string.IsNullOrEmpty(item.PlntWorkCenter))     sheet.Cell(rowIx, "AL").Value = item.PlntWorkCenter;
+                    if (!string.IsNullOrEmpty(item.CatalogProfile))     sheet.Cell(rowIx, "AM").Value = item.CatalogProfile;
+                    if (!string.IsNullOrEmpty(item.FunctionalLoc))      sheet.Cell(rowIx, "AN").Value = item.FunctionalLoc;
+                    if (!string.IsNullOrEmpty(item.SuperordEquip))      sheet.Cell(rowIx, "AO").Value = item.SuperordEquip;
+                    if (item.Position is not null)                      sheet.Cell(rowIx, "AP").Value = GenUploadUtils.ZeroPad4(item.Position.Value);
+                    if (!string.IsNullOrEmpty(item.TechIdentNo))        sheet.Cell(rowIx, "AQ").Value = item.TechIdentNo;
+                    if (!string.IsNullOrEmpty(item.ConstructionTypeMa)) sheet.Cell(rowIx, "AR").Value = item.ConstructionTypeMa;
+                    if (!string.IsNullOrEmpty(item.Material))           sheet.Cell(rowIx, "AS").Value = item.Material;
+                    if (!string.IsNullOrEmpty(item.MaterialSerialNumb)) sheet.Cell(rowIx, "AT").Value = item.MaterialSerialNumb;
+                    if (!string.IsNullOrEmpty(item.ConfigMaterial))     sheet.Cell(rowIx, "AU").Value = item.ConfigMaterial;
+                    if (!string.IsNullOrEmpty(item.StatusProfile))      sheet.Cell(rowIx, "AV").Value = item.StatusProfile;
+                    if (!string.IsNullOrEmpty(item.StatusOfAnObject))   sheet.Cell(rowIx, "AW").Value = item.StatusOfAnObject;
+                    if (!string.IsNullOrEmpty(item.StatusWithoutStsno)) sheet.Cell(rowIx, "AX").Value = item.StatusWithoutStsno;
+                    if (!string.IsNullOrEmpty(item.SalesOrg))           sheet.Cell(rowIx, "AY").Value = item.SalesOrg;
+                    if (!string.IsNullOrEmpty(item.DistrChannel))       sheet.Cell(rowIx, "AZ").Value = item.DistrChannel;
+                    if (!string.IsNullOrEmpty(item.Division))           sheet.Cell(rowIx, "BA").Value = item.Division;
+                    if (!string.IsNullOrEmpty(item.SalesOffice))        sheet.Cell(rowIx, "BB").Value = item.SalesOffice;
+                    if (!string.IsNullOrEmpty(item.SalesGroup))         sheet.Cell(rowIx, "BC").Value = item.SalesGroup;
+                    if (!string.IsNullOrEmpty(item.LicenseNo))          sheet.Cell(rowIx, "BD").Value = item.LicenseNo;
+                    if (item.BeginGuaranteeC.HasValue)                  sheet.Cell(rowIx, "BE").Value = GenUploadUtils.FormatDate(item.BeginGuaranteeC.Value);
+                    if (item.WarrantyEndC.HasValue)                     sheet.Cell(rowIx, "BF").Value = GenUploadUtils.FormatDate(item.WarrantyEndC.Value);
+                    if (!string.IsNullOrEmpty(item.MasterWarrantyC))    sheet.Cell(rowIx, "BG").Value = item.MasterWarrantyC;
+                    if (item.InheritWarrantyC is true)                  sheet.Cell(rowIx, "BH").Value = "X";
+                    if (item.PassOnWarrntyC is true)                    sheet.Cell(rowIx, "BI").Value = "X";
+                    if (item.BeginGuaranteeV.HasValue)                  sheet.Cell(rowIx, "BJ").Value = GenUploadUtils.FormatDate(item.BeginGuaranteeV.Value);
+                    if (item.WarrantyEndV.HasValue)                     sheet.Cell(rowIx, "BK").Value = GenUploadUtils.FormatDate(item.WarrantyEndV.Value);
+                    if (!string.IsNullOrEmpty(item.MasterWarrantyV))    sheet.Cell(rowIx, "BL").Value = item.MasterWarrantyV;
+                    if (item.InheritWarrantyV is true)                  sheet.Cell(rowIx, "BM").Value = "X";
+                    if (item.PassOnWarrV is true)                       sheet.Cell(rowIx, "BN").Value = "X";
+                    if (!string.IsNullOrEmpty(item.Vendor))             sheet.Cell(rowIx, "BO").Value = item.Vendor;
+                    if (!string.IsNullOrEmpty(item.Customer))           sheet.Cell(rowIx, "BP").Value = item.Customer;
+                    if (!string.IsNullOrEmpty(item.EndCustomer))        sheet.Cell(rowIx, "BQ").Value = item.EndCustomer;
+                    if (!string.IsNullOrEmpty(item.CurCustomer))        sheet.Cell(rowIx, "BR").Value = item.CurCustomer;
+                    if (!string.IsNullOrEmpty(item.Operator))           sheet.Cell(rowIx, "BS").Value = item.Operator;
+                    if (item.DeliveryDate.HasValue)                     sheet.Cell(rowIx, "BT").Value = GenUploadUtils.FormatDate(item.DeliveryDate.Value);
+                    rowIx++;
+                }
+            }
+        }
 
-            // "EQ-Equipment Data" tab
-            query = $"""
-                SELECT 
-                    t.equipment,                -- A
-                    t.description_medium,       -- B
-                    t.inactive,                 -- C
-                    t.object_type,              -- D
-                    t.authoriz_group,           -- E
-                    t.gross_weight,             -- F
-                    t.unit_of_weight,           -- G
-                    t.inventory_no,             -- H
-                    t.size_dimens,              -- I
-                    t.start_up_date,            -- J
-                    t.acquisition_Value,        -- K
-                    t.currency,                 -- L
-                    t.acquistion_date,          -- M
-                    t.manufacturer,             -- N
-                    t.model_number,             -- O
-                    t.manuf_part_no,            -- P
-                    t.manuf_serial_number,      -- Q
-                    t.manuf_country,            -- R
-                    t.construct_year,           -- S
-                    t.construct_mth,            -- T
-                    t.maint_plant,              -- U
-                    t.plant_section,            -- V
-                    t.location,                 -- W
-                    t.room,                     -- X
-                    t.abc_indi,                 -- Y
-                    t.work_center,              -- Z
-                    t.sort_field,               -- AA
-                    t.business_area,            -- AB
-                    t.asset,                    -- AC
-                    t.sub_number,               -- AD
-                    t.cost_center,              -- AE
-                    t.wbs_element,              -- AF
-                    t.standg_order,             -- AG
-                    t.settlement_order,         -- AH
-                    t.planning_plant,           -- AI
-                    t.planner_group,            -- AJ
-                    t.main_work_ctr,            -- AK
-                    t.plnt_work_center,         -- AL
-                    t.catalog_profile,          -- AM
-                    t.functional_loc,           -- AN
-                    t.superord_equip,           -- AO
-                    t.position,                 -- AP
-                    t.tech_ident_no,            -- AQ
-                    t.construction_type_ma,     -- AR
-                    t.material,                 -- AS
-                    t.material_serial_numb,     -- AT
-                    t.config_material,          -- AU
-                    t.status_profile,           -- AV
-                    t.status_of_an_object,      -- AW
-                    t.status_without_stsno,     -- AX
-                    t.sales_org,                -- AY
-                    t.distr_channel,            -- AZ
-                    t.division,                 -- BA
-                    t.sales_office,             -- BB
-                    t.sales_group,              -- BC
-                    t.license_no,               -- BD
-                    t.begin_guarantee_c,        -- BE
-                    t.warranty_end_c,           -- BF
-                    t.master_warranty_c,        -- BG
-                    t.inherit_warranty_c,       -- BH
-                    t.pass_on_warranty_c,       -- BI
-                    t.begin_guarantee_v,        -- BJ
-                    t.warranty_end_v,           -- BK
-                    t.master_warranty_v,        -- BL
-                    t.inherit_warranty_v,       -- BM
-                    t.pass_on_warr_v,           -- BN
-                    t.vendor,                   -- BO
-                    t.customer,                 -- BP
-                    t.end_customer,             -- BQ
-                    t.cur_customer,             -- BR
-                    t.operator,                 -- BS
-                    t.delivery_date             -- BT          
-                FROM equi_change_equipment_data t
-                ORDER BY t.functional_loc;
-                """;
-            ws = wb.Worksheets.Worksheet("EQ-Equipment Data");
-            ws.Unprotect();
-            using var cmd3 = new SqliteCommand(query, conn);
-            using var reader3 = cmd3.ExecuteReader();
-            row = 6;
-            while (reader3.Read())
-            {
-                if (!reader3.IsDBNull(0)) ws.Cell(row, "A").Value = reader3.GetString(0);
-                if (!reader3.IsDBNull(1)) ws.Cell(row, "B").Value = reader3.GetString(1);
-                if (!reader3.IsDBNull(2)) ws.Cell(row, "C").Value = reader3.GetString(2);
-                if (!reader3.IsDBNull(3)) ws.Cell(row, "D").Value = reader3.GetString(3);
-                if (!reader3.IsDBNull(4)) ws.Cell(row, "E").Value = reader3.GetString(4);
-                if (!reader3.IsDBNull(5)) ws.Cell(row, "F").Value = reader3.GetString(5);
-                if (!reader3.IsDBNull(6)) ws.Cell(row, "G").Value = reader3.GetString(6);
-                if (!reader3.IsDBNull(7)) ws.Cell(row, "H").Value = reader3.GetString(7);
-                if (!reader3.IsDBNull(8)) ws.Cell(row, "I").Value = reader3.GetString(8);
-                if (!reader3.IsDBNull(9)) ws.Cell(row, "J").Value = reader3.GetString(9);
-                if (!reader3.IsDBNull(10)) ws.Cell(row, "K").Value = reader3.GetString(10);
-                if (!reader3.IsDBNull(11)) ws.Cell(row, "L").Value = reader3.GetString(11);
-                if (!reader3.IsDBNull(12)) ws.Cell(row, "M").Value = reader3.GetString(12);
-                if (!reader3.IsDBNull(13)) ws.Cell(row, "N").Value = reader3.GetString(13);
-                if (!reader3.IsDBNull(14)) ws.Cell(row, "O").Value = reader3.GetString(14);
-                if (!reader3.IsDBNull(15)) ws.Cell(row, "P").Value = reader3.GetString(15);
-                if (!reader3.IsDBNull(16)) ws.Cell(row, "Q").Value = reader3.GetString(16);
-                if (!reader3.IsDBNull(17)) ws.Cell(row, "R").Value = reader3.GetString(17);
-                if (!reader3.IsDBNull(18)) ws.Cell(row, "S").Value = reader3.GetString(18);
-                if (!reader3.IsDBNull(19)) ws.Cell(row, "T").Value = reader3.GetString(19);
-                if (!reader3.IsDBNull(20)) ws.Cell(row, "U").Value = reader3.GetString(20);
-                if (!reader3.IsDBNull(21)) ws.Cell(row, "V").Value = reader3.GetString(21);
-                if (!reader3.IsDBNull(22)) ws.Cell(row, "W").Value = reader3.GetString(22);
-                if (!reader3.IsDBNull(23)) ws.Cell(row, "X").Value = reader3.GetString(26);
-                if (!reader3.IsDBNull(24)) ws.Cell(row, "Y").Value = reader3.GetString(24);
-                if (!reader3.IsDBNull(25)) ws.Cell(row, "Z").Value = reader3.GetString(25);
-                if (!reader3.IsDBNull(26)) ws.Cell(row, "AA").Value = reader3.GetString(26);
-                if (!reader3.IsDBNull(27)) ws.Cell(row, "AB").Value = reader3.GetString(27);
-                if (!reader3.IsDBNull(28)) ws.Cell(row, "AC").Value = reader3.GetString(28);
-                if (!reader3.IsDBNull(29)) ws.Cell(row, "AD").Value = reader3.GetString(29);
-                if (!reader3.IsDBNull(30)) ws.Cell(row, "AE").Value = reader3.GetString(30);
-                if (!reader3.IsDBNull(31)) ws.Cell(row, "AF").Value = reader3.GetString(31);
-                if (!reader3.IsDBNull(32)) ws.Cell(row, "AG").Value = reader3.GetString(32);
-                if (!reader3.IsDBNull(33)) ws.Cell(row, "AH").Value = reader3.GetString(33);
-                if (!reader3.IsDBNull(34)) ws.Cell(row, "AI").Value = reader3.GetString(34);
-                if (!reader3.IsDBNull(35)) ws.Cell(row, "AJ").Value = reader3.GetString(35);
-                if (!reader3.IsDBNull(36)) ws.Cell(row, "AK").Value = reader3.GetString(36);
-                if (!reader3.IsDBNull(37)) ws.Cell(row, "AL").Value = reader3.GetString(37);
-                if (!reader3.IsDBNull(38)) ws.Cell(row, "AM").Value = reader3.GetString(38);
-                if (!reader3.IsDBNull(39)) ws.Cell(row, "AN").Value = reader3.GetString(39);
-                if (!reader3.IsDBNull(40)) ws.Cell(row, "AO").Value = reader3.GetString(40);
-                if (!reader3.IsDBNull(41)) ws.Cell(row, "AP").Value = reader3.GetString(41);
-                if (!reader3.IsDBNull(42)) ws.Cell(row, "AQ").Value = reader3.GetString(42);
-                if (!reader3.IsDBNull(43)) ws.Cell(row, "AR").Value = reader3.GetString(43);
-                if (!reader3.IsDBNull(44)) ws.Cell(row, "AS").Value = reader3.GetString(44);
-                if (!reader3.IsDBNull(45)) ws.Cell(row, "AT").Value = reader3.GetString(45);
-                if (!reader3.IsDBNull(46)) ws.Cell(row, "AU").Value = reader3.GetString(46);
-                if (!reader3.IsDBNull(47)) ws.Cell(row, "AV").Value = reader3.GetString(47);
-                if (!reader3.IsDBNull(48)) ws.Cell(row, "AW").Value = reader3.GetString(48);
-                if (!reader3.IsDBNull(49)) ws.Cell(row, "AX").Value = reader3.GetString(49);
-                if (!reader3.IsDBNull(50)) ws.Cell(row, "AY").Value = reader3.GetString(50);
-                if (!reader3.IsDBNull(51)) ws.Cell(row, "AZ").Value = reader3.GetString(51);
-                if (!reader3.IsDBNull(52)) ws.Cell(row, "BA").Value = reader3.GetString(52);
-                if (!reader3.IsDBNull(53)) ws.Cell(row, "BB").Value = reader3.GetString(53);
-                if (!reader3.IsDBNull(54)) ws.Cell(row, "BC").Value = reader3.GetString(54);
-                if (!reader3.IsDBNull(55)) ws.Cell(row, "BD").Value = reader3.GetString(55);
-                if (!reader3.IsDBNull(56)) ws.Cell(row, "BE").Value = reader3.GetString(56);
-                if (!reader3.IsDBNull(57)) ws.Cell(row, "BF").Value = reader3.GetString(57);
-                if (!reader3.IsDBNull(58)) ws.Cell(row, "BG").Value = reader3.GetString(58);
-                if (!reader3.IsDBNull(59)) ws.Cell(row, "BH").Value = reader3.GetString(59);
-                if (!reader3.IsDBNull(60)) ws.Cell(row, "BI").Value = reader3.GetString(60);
-                if (!reader3.IsDBNull(61)) ws.Cell(row, "BJ").Value = reader3.GetString(61);
-                if (!reader3.IsDBNull(62)) ws.Cell(row, "BK").Value = reader3.GetString(62);
-                if (!reader3.IsDBNull(63)) ws.Cell(row, "BL").Value = reader3.GetString(63);
-                if (!reader3.IsDBNull(64)) ws.Cell(row, "BM").Value = reader3.GetString(64);
-                if (!reader3.IsDBNull(65)) ws.Cell(row, "BN").Value = reader3.GetString(65);
-                if (!reader3.IsDBNull(66)) ws.Cell(row, "BO").Value = reader3.GetString(66);
-                if (!reader3.IsDBNull(67)) ws.Cell(row, "BP").Value = reader3.GetString(67);
-                if (!reader3.IsDBNull(68)) ws.Cell(row, "BQ").Value = reader3.GetString(68);
-                if (!reader3.IsDBNull(69)) ws.Cell(row, "BR").Value = reader3.GetString(69);
-                if (!reader3.IsDBNull(70)) ws.Cell(row, "BS").Value = reader3.GetString(70);
-                if (!reader3.IsDBNull(71)) ws.Cell(row, "BT").Value = reader3.GetString(71);
-                row++;
-            };
 
-            // 'EQ-Classification' tab
-            query = 
-                $"""
-                SELECT 
-                    t.equipment,
-                    t.class,
-                    t.characteristics,
-                    t.char_value, 
-                    t.class_delete_ind
-                FROM equi_change_classification t
-                """;
-            ws = wb.Worksheets.Worksheet("EQ-Classification");
-            ws.Unprotect();
-            using var cmd4 = new SqliteCommand(query, conn);
-            using var reader4 = cmd4.ExecuteReader();
-            row = 6;
-            while (reader4.Read())
+        public void TellEquiChangeAttributes(string jsonPath)
+        {
+            if (!disposed)
             {
-                if (!reader4.IsDBNull(0)) ws.Cell(row, "A").Value = reader4.GetString(0);   // Equipment
-                if (!reader4.IsDBNull(1)) ws.Cell(row, "B").Value = reader4.GetString(1);   // Class
-                if (!reader4.IsDBNull(2)) ws.Cell(row, "C").Value = reader4.GetString(2);   // Characteristics
-                if (!reader4.IsDBNull(3)) ws.Cell(row, "D").Value = reader4.GetString(3);   // Char Value
-                if (!reader4.IsDBNull(4)) ws.Cell(row, "E").Value = reader4.GetString(4);   // Class Delete Ind
-                row++;
-            };
-            wb.Save();
+                var sheet = workbook.Worksheets.Worksheet("EQ-Classification");
+                sheet.Unprotect();
+                var rowIx = 6;
+
+                string jsonContent = File.ReadAllText(jsonPath);
+                EquiChangeAttribute[] attributes = JsonSerializer.Deserialize<EquiChangeAttribute[]>(jsonContent)!;
+                foreach(var item in attributes)
+                {
+                    if (!string.IsNullOrEmpty(item.Equipment))          sheet.Cell(rowIx, "A").Value = item.Equipment;
+                    if (!string.IsNullOrEmpty(item.Class))              sheet.Cell(rowIx, "B").Value = item.Class;
+                    if (!string.IsNullOrEmpty(item.Characteristics))    sheet.Cell(rowIx, "C").Value = item.Characteristics;
+                    if (!string.IsNullOrEmpty(item.CharValue))          sheet.Cell(rowIx, "D").Value = item.CharValue;
+                    if (item.StdClassIndicator is true)                 sheet.Cell(rowIx, "E").Value = "X";
+                    if (item.ClassDeleteInd is true)                    sheet.Cell(rowIx, "F").Value = "X";
+                    rowIx++;
+                }
+            }
+        }
+
+        public void Save()
+        {
+            if (!disposed)
+            {
+                workbook.Save();
+            }
+        }
+
+        public void Dispose()
+        {
+            if (!disposed)
+            {
+                workbook.Dispose();
+                disposed = true;
+            }
         }
     }
 }
+

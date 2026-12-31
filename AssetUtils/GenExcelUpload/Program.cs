@@ -85,9 +85,9 @@ namespace AssetUtils.GenExcelUpload
                         case "FlocChange":
                             RunFlocChange(appSettings, outputFile, masterdataJson, attributesJson);
                             break;
-                        // case "EquiChange":
-                        //     EquiChange.WriteEquiChangeUpload(connection, appSettings, outputFolder, nameRoot);
-                        //     break;
+                        case "EquiChange":
+                            RunEquiChange(appSettings, outputFile, masterdataJson, attributesJson);
+                            break;
                         default:
                             Console.WriteLine($"Unrecognized upload-type option: {uploadType}");
                             return 1;
@@ -108,44 +108,56 @@ namespace AssetUtils.GenExcelUpload
 
         static void RunFlocCreate(AppSettings appSettings, string destPath, string? masterdataJson, string? addressesJson, string? attributesJson)
         {
-            var fc = new FlocCreateWriter(appSettings, destPath);
+            var cw = new FlocCreateWriter(appSettings, destPath);
             
             if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
-                fc.TellFlocCreateMasterdata(masterdataJson);
+                cw.TellFlocCreateMasterdata(masterdataJson);
             };
             if(!string.IsNullOrEmpty(addressesJson) && File.Exists(addressesJson)) {
-                fc.TellFlocCreateAddresses(addressesJson);
+                cw.TellFlocCreateAddresses(addressesJson);
             };
             if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
-                fc.TellFlocCreateAttributes(attributesJson);
+                cw.TellFlocCreateAttributes(attributesJson);
             };
-            fc.Save();
+            cw.Save();
         }
 
         static void RunEquiCreate(AppSettings appSettings, string destPath, string? masterdataJson, string? attributesJson)
         {
-            var ec = new EquiCreateWriter(appSettings, destPath);
+            var cw = new EquiCreateWriter(appSettings, destPath);
             
             if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
-                ec.TellEquiCreateMasterdata(masterdataJson);
+                cw.TellEquiCreateMasterdata(masterdataJson);
             };
             if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
-                ec.TellEquiCreateAttributes(attributesJson);
+                cw.TellEquiCreateAttributes(attributesJson);
             };
-            ec.Save();
+            cw.Save();
         }
         
         static void RunFlocChange(AppSettings appSettings, string destPath, string? masterdataJson, string? attributesJson)
         {
-            var ec = new FlocChangeWriter(appSettings, destPath);
+            var cw = new FlocChangeWriter(appSettings, destPath);
             
             if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
-                ec.TellFlocChangeMasterdata(masterdataJson);
+                cw.TellFlocChangeMasterdata(masterdataJson);
             };
             if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
-                ec.TellFlocChangeAttributes(attributesJson);
+                cw.TellFlocChangeAttributes(attributesJson);
             };
-            ec.Save();
+            cw.Save();
+        }
+        static void RunEquiChange(AppSettings appSettings, string destPath, string? masterdataJson, string? attributesJson)
+        {
+            var cw = new EquiChangeWriter(appSettings, destPath);
+            
+            if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
+                cw.TellEquiChangeMasterdata(masterdataJson);
+            };
+            if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
+                cw.TellEquiChangeAttributes(attributesJson);
+            };
+            cw.Save();
         }
     }
 }
