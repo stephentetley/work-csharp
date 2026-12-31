@@ -367,7 +367,6 @@ namespace AssetUtils.GenExcelUpload.Base
         private readonly XLWorkbook workbook;
         private bool disposed;
 
-
         public FlocCreateWriter(AppSettings appSettings, string destPath)
         {
 
@@ -434,7 +433,7 @@ namespace AssetUtils.GenExcelUpload.Base
                     if (!string.IsNullOrEmpty(item.SupFunctLoc))        sheet.Cell(rowIx, "AP").Value = item.SupFunctLoc;
                     if (item.Position is not null)                      sheet.Cell(rowIx, "AQ").Value = GenUploadUtils.ZeroPad4(item.Position.Value);
                     if (!string.IsNullOrEmpty(item.RefLocation))        sheet.Cell(rowIx, "AR").Value = item.RefLocation;
-                    if (item.AcquisitionValue is not null)              sheet.Cell(rowIx, "AS").Value = item.AcquisitionValue;
+                    if (item.InstallationAllowed is not null)           sheet.Cell(rowIx, "AS").Value = "X";
                     if (item.SingleInst is true)                        sheet.Cell(rowIx, "AT").Value = "X";
                     if (!string.IsNullOrEmpty(item.ConstructionType))   sheet.Cell(rowIx, "AU").Value = item.ConstructionType;
                     if (!string.IsNullOrEmpty(item.StatusProfile))      sheet.Cell(rowIx, "AV").Value = item.StatusProfile;

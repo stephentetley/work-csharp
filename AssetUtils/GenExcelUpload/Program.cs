@@ -7,7 +7,6 @@
 
 using System.CommandLine;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Data.Sqlite;
 
 using AssetUtils.GenExcelUpload.Base; 
 
@@ -83,9 +82,9 @@ namespace AssetUtils.GenExcelUpload
                         case "EquiCreate":
                             RunEquiCreate(appSettings, outputFile, masterdataJson, attributesJson);
                             break;
-                        // case "FlocChange":
-                        //     FlocChange.WriteFlocChangeUpload(connection, appSettings, outputFolder, nameRoot);
-                        //     break;
+                        case "FlocChange":
+                            RunFlocChange(appSettings, outputFile, masterdataJson, attributesJson);
+                            break;
                         // case "EquiChange":
                         //     EquiChange.WriteEquiChangeUpload(connection, appSettings, outputFolder, nameRoot);
                         //     break;
@@ -121,7 +120,6 @@ namespace AssetUtils.GenExcelUpload
                 fc.TellFlocCreateAttributes(attributesJson);
             };
             fc.Save();
-
         }
 
         static void RunEquiCreate(AppSettings appSettings, string destPath, string? masterdataJson, string? attributesJson)
@@ -135,9 +133,20 @@ namespace AssetUtils.GenExcelUpload
                 ec.TellEquiCreateAttributes(attributesJson);
             };
             ec.Save();
-
         }
         
+        static void RunFlocChange(AppSettings appSettings, string destPath, string? masterdataJson, string? attributesJson)
+        {
+            var ec = new FlocChangeWriter(appSettings, destPath);
+            
+            if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
+                ec.TellFlocChangeMasterdata(masterdataJson);
+            };
+            if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
+                ec.TellFlocChangeAttributes(attributesJson);
+            };
+            ec.Save();
+        }
     }
 }
 
