@@ -17,23 +17,6 @@ namespace AssetUtils.GenExcelUpload
     class Program
     {
 
-        static void RunFlocCreate(AppSettings appSettings, string destPath, string? masterdataJson, string? addressesJson, string? attributesJson)
-        {
-            var fc = new FlocCreateWriter(appSettings, destPath);
-            
-            if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
-                fc.TellFlocCreateMasterdata(masterdataJson);
-            };
-            if(!string.IsNullOrEmpty(addressesJson) && File.Exists(addressesJson)) {
-                fc.TellFlocCreateAddresses(addressesJson);
-            };
-            if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
-                fc.TellFlocCreateAttributes(attributesJson);
-            };
-            fc.Save();
-
-        }
-
         static int Main(string[] args) 
         {
 
@@ -97,11 +80,11 @@ namespace AssetUtils.GenExcelUpload
                             var addressesJson = parseResult.GetValue<string?>("--addresses_json");
                             RunFlocCreate(appSettings, outputFile, masterdataJson, addressesJson, attributesJson);
                             break;
+                        case "EquiCreate":
+                            RunEquiCreate(appSettings, outputFile, masterdataJson, attributesJson);
+                            break;
                         // case "FlocChange":
                         //     FlocChange.WriteFlocChangeUpload(connection, appSettings, outputFolder, nameRoot);
-                        //     break;
-                        // case "EquiCreate":
-                        //     EquiCreate.WriteEquiCreateUpload(connection, appSettings, outputFolder, nameRoot);
                         //     break;
                         // case "EquiChange":
                         //     EquiChange.WriteEquiChangeUpload(connection, appSettings, outputFolder, nameRoot);
@@ -123,6 +106,38 @@ namespace AssetUtils.GenExcelUpload
             return parseResult.Invoke();
            
         }
+
+        static void RunFlocCreate(AppSettings appSettings, string destPath, string? masterdataJson, string? addressesJson, string? attributesJson)
+        {
+            var fc = new FlocCreateWriter(appSettings, destPath);
+            
+            if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
+                fc.TellFlocCreateMasterdata(masterdataJson);
+            };
+            if(!string.IsNullOrEmpty(addressesJson) && File.Exists(addressesJson)) {
+                fc.TellFlocCreateAddresses(addressesJson);
+            };
+            if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
+                fc.TellFlocCreateAttributes(attributesJson);
+            };
+            fc.Save();
+
+        }
+
+        static void RunEquiCreate(AppSettings appSettings, string destPath, string? masterdataJson, string? attributesJson)
+        {
+            var ec = new EquiCreateWriter(appSettings, destPath);
+            
+            if(!string.IsNullOrEmpty(masterdataJson) && File.Exists(masterdataJson)) {
+                ec.TellEquiCreateMasterdata(masterdataJson);
+            };
+            if(!string.IsNullOrEmpty(attributesJson) && File.Exists(attributesJson)) {
+                ec.TellEquiCreateAttributes(attributesJson);
+            };
+            ec.Save();
+
+        }
+        
     }
 }
 
